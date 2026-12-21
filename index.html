@@ -3,116 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hermes Pages — static pages, validated before publish</title>
-  <meta name="description" content="Static pages designed and published by Hermes, validated for structure and secrets before every deploy.">
+  <title>Preschools near Yishun 760107 — early years &amp; playgroup within 1 km</title>
+  <meta name="description" content="Preschools, childcare centres and playgroups within 1 km of Blk 107 Yishun Ring Road (760107): address, distance, monthly fees for foreign children and Google ratings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #020617;
-      --panel: rgba(15, 23, 42, 0.62);
-      --line: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --faint: #64748b;
-      --cyan: #22d3ee;
-      --emerald: #34d399;
-      --violet: #a78bfa;
-      --amber: #fbbf24;
+      --bg: #020617; --panel: rgba(15, 23, 42, 0.62); --line: #1e293b;
+      --text: #e2e8f0; --muted: #94a3b8; --faint: #64748b;
+      --cyan: #22d3ee; --emerald: #34d399; --violet: #a78bfa; --amber: #fbbf24; --rose: #fb7185;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       background:
-        radial-gradient(900px 520px at 82% -10%, rgba(34, 211, 238, 0.16), transparent 65%),
-        radial-gradient(700px 460px at 0% 22%, rgba(167, 139, 250, 0.13), transparent 70%),
+        radial-gradient(900px 520px at 84% -8%, rgba(34, 211, 238, 0.15), transparent 65%),
+        radial-gradient(760px 480px at 0% 18%, rgba(167, 139, 250, 0.12), transparent 70%),
         var(--bg);
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: clamp(1rem, 3vw, 2.5rem);
+      line-height: 1.55; min-height: 100vh; padding: clamp(1rem, 3vw, 2.4rem);
     }
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 44px 44px;
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
+      content: ""; position: fixed; inset: 0;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 44px 44px; opacity: 0.32; pointer-events: none; z-index: 0;
     }
-    .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; }
-    .top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    .wrap { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+    .brand { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .82rem; letter-spacing: .05em; color: var(--muted); text-decoration: none; display: flex; gap: .55rem; align-items: center; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); animation: pulse 2.4s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); } 70% { box-shadow: 0 0 0 11px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+    .pill { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .68rem; color: var(--cyan); border: 1px solid rgba(34,211,238,.32); background: rgba(8,51,68,.42); border-radius: 999px; padding: .32rem .78rem; }
+    .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.07; letter-spacing: -0.03em; font-weight: 800; margin-bottom: .9rem; }
+    .hero h1 .grad { background: linear-gradient(92deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); margin-bottom: .9rem; }
+    .lede { color: var(--muted); max-width: 60em; font-size: .98rem; }
+    .lede strong { color: var(--text); font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; margin: 2rem 0 2.4rem; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .95rem 1rem; backdrop-filter: blur(6px); }
+    .stat .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .64rem; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); margin-bottom: .3rem; }
+    .stat .v { font-size: 1.28rem; font-weight: 700; letter-spacing: -0.01em; }
+    .stat .v small { display: block; font-weight: 400; font-size: .74rem; color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; margin-top: .18rem; }
+    h2 { font-size: clamp(1.15rem, 2vw, 1.45rem); letter-spacing: -0.02em; font-weight: 700; }
+    .sec-head { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 2.6rem 0 1.1rem; }
+    .sec-head p { color: var(--faint); font-size: .82rem; }
+    .tbl-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; backdrop-filter: blur(6px); }
+    table { width: 100%; min-width: 940px; border-collapse: collapse; font-size: .84rem; }
+    thead th {
+      text-align: left; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .64rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--faint); font-weight: 500; padding: .85rem .9rem; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
-    .brand { display: flex; align-items: center; gap: .75rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9rem; letter-spacing: .04em; color: var(--muted); text-decoration: none; }
-    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); animation: pulse 2.4s infinite; }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-      70% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
-    .pill {
-      display: inline-flex; align-items: center; gap: .45rem;
-      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem;
-      color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35);
-      background: rgba(8, 51, 68, 0.45); border-radius: 999px; padding: .35rem .8rem;
-    }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-    .eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); margin-bottom: 1rem; }
-    h1 { font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; margin-bottom: 1.1rem; }
-    h1 .grad { background: linear-gradient(92deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lede { color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.12rem); max-width: 34em; }
-    .cta { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.8rem; }
-    .btn {
-      display: inline-block; padding: .7rem 1.1rem; border-radius: 10px; font-size: .85rem; font-weight: 600;
-      text-decoration: none; border: 1px solid var(--line);
-    }
-    .btn.primary { background: linear-gradient(92deg, rgba(34, 211, 238, 0.18), rgba(167, 139, 250, 0.18)); color: #f8fafc; border-color: rgba(34, 211, 238, 0.4); }
-    .btn.ghost { color: var(--muted); background: rgba(15, 23, 42, 0.5); }
-    .btn:hover { transform: translateY(-1px); transition: transform 0.15s ease; }
-    /* hero art */
-    .art { position: relative; aspect-ratio: 1 / 0.86; max-width: 460px; margin-left: auto; border-radius: 18px; border: 1px solid var(--line); background: rgba(15, 23, 42, 0.5); overflow: hidden; }
-    .art svg { width: 100%; height: 100%; display: block; }
-    .art .label { position: absolute; left: 16px; top: 14px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .65rem; color: var(--faint); }
-    /* stats */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; backdrop-filter: blur(6px); }
-    .stat .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .68rem; color: var(--faint); text-transform: uppercase; letter-spacing: .12em; margin-bottom: .35rem; }
-    .stat .v { font-size: 1.05rem; font-weight: 600; }
-    .stat .v small { display: block; font-weight: 400; font-size: .78rem; color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; margin-top: .15rem; }
-    /* sections */
-    section { margin-bottom: clamp(2.5rem, 6vw, 4.2rem); }
-    .sec-head { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
-    h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -0.02em; font-weight: 700; }
-    .sec-head p { color: var(--faint); font-size: .85rem; }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; backdrop-filter: blur(6px); }
-    .card:hover { border-color: rgba(34, 211, 238, 0.35); transition: border-color 0.2s ease; }
-    .card .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .68rem; color: var(--cyan); margin-bottom: .7rem; }
-    .card h3 { font-size: .98rem; font-weight: 600; margin-bottom: .4rem; }
-    .card p { color: var(--muted); font-size: .85rem; }
-    .card code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8em; color: #cbd5e1; }
-    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .chip { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .72rem; color: var(--muted); border: 1px solid var(--line); background: rgba(2, 6, 23, 0.55); border-radius: 999px; padding: .32rem .7rem; }
-    .chip.ok { color: var(--emerald); border-color: rgba(52, 211, 153, 0.35); }
-    .chip.no { color: #fda4af; border-color: rgba(251, 113, 133, 0.35); }
-    .pages { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .page-card { display: flex; flex-direction: column; gap: .5rem; text-decoration: none; color: inherit; }
-    .page-card .meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .68rem; color: var(--faint); }
-    .page-card .go { margin-top: auto; padding-top: .8rem; color: var(--cyan); font-size: .82rem; font-weight: 600; }
-    .note { border: 1px dashed rgba(251, 191, 36, 0.35); background: rgba(120, 53, 15, 0.14); border-radius: 14px; padding: 1rem 1.15rem; color: var(--muted); font-size: .82rem; }
-    footer { border-top: 1px solid var(--line); padding-top: 1.4rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--faint); font-size: .75rem; font-family: "JetBrains Mono", ui-monospace, monospace; }
+    tbody td { padding: .78rem .9rem; border-bottom: 1px solid rgba(30, 41, 59, .65); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(34, 211, 238, 0.04); }
+    .c-name { min-width: 240px; }
+    .c-name a { color: #f1f5f9; font-weight: 600; text-decoration: none; font-size: .88rem; }
+    .c-name a:hover { color: var(--cyan); }
+    .tag { display: inline-block; margin-top: .3rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .58rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .45rem; margin-right: .25rem; }
+    .tag.aop { color: var(--amber); border-color: rgba(251,191,36,.3); }
+    .tag.pop { color: var(--emerald); border-color: rgba(52,211,153,.3); }
+    .tag.sp { color: var(--cyan); border-color: rgba(34,211,238,.3); }
+    .addr { color: var(--muted); font-size: .78rem; min-width: 200px; }
+    .dist { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .78rem; white-space: nowrap; }
+    .bar { height: 3px; border-radius: 3px; background: rgba(34,211,238,.18); margin-top: .35rem; width: 108px; }
+    .bar > i { display: block; height: 3px; border-radius: 3px; background: var(--cyan); }
+    .fee { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .82rem; white-space: nowrap; }
+    .fee small { display: block; color: var(--faint); font-size: .64rem; font-weight: 400; letter-spacing: .01em; margin-top: .12rem; }
+    .fbar { height: 3px; border-radius: 3px; background: rgba(167,139,250,.16); margin-top: .3rem; width: 120px; }
+    .fbar > i { display: block; height: 3px; border-radius: 3px; background: var(--violet); }
+    .rate { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem; white-space: nowrap; }
+    .rate .star { color: var(--amber); }
+    .rate .none { color: var(--faint); }
+    .note { border: 1px dashed rgba(251,191,36,.32); background: rgba(120,53,15,.13); border-radius: 14px; padding: 1rem 1.15rem; color: var(--muted); font-size: .82rem; margin-top: 1.1rem; }
+    .note strong { color: var(--text); }
+    ul.plain { list-style: none; }
+    ul.plain li { padding: .55rem 0; border-bottom: 1px solid rgba(30,41,59,.6); color: var(--muted); font-size: .84rem; display: flex; gap: .6rem; flex-wrap: wrap; align-items: baseline; }
+    ul.plain li:last-child { border-bottom: none; }
+    ul.plain li b { color: var(--text); font-weight: 600; }
+    ul.plain li .d { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .75rem; color: var(--cyan); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; }
+    .star { color: var(--amber); }
+    .none { color: var(--faint); }
+    .src { color: var(--faint); font-size: .8rem; }
+    .src a { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(148,163,184,.35); }
+    .src a:hover { color: var(--cyan); }
+    footer { border-top: 1px solid var(--line); margin-top: 2.6rem; padding-top: 1.3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--faint); font-size: .73rem; font-family: "JetBrains Mono", ui-monospace, monospace; }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--cyan); }
-    .fade { animation: fade 0.7s ease both; }
-    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .fade, .brand .dot, .btn:hover { animation: none; transform: none; } }
+    @media (max-width: 720px) { .addr { display: none; } .c-name { min-width: 180px; } }
   </style>
 </head>
 <body>
@@ -120,153 +98,201 @@
 
     <div class="top">
       <a class="brand" href="https://github.com/Utshab500/hermes-pages"><span class="dot"></span>hermes-pages</a>
-      <span class="pill">published via GitHub Pages</span>
+      <span class="pill">radius 1 km · Yishun</span>
     </div>
 
     <header class="hero">
-      <div class="fade">
-        <p class="eyebrow">static pages · designed on request</p>
-        <h1>Little pages,<br><span class="grad">built with guardrails.</span></h1>
-        <p class="lede">This is where Hermes publishes static pages for <strong>Utshab</strong> — diagrams, dashboards and notes — every one checked by a validator for structure and secret leaks before it goes live.</p>
-        <div class="cta">
-          <a class="btn primary" href="#how">How it works</a>
-          <a class="btn ghost" href="https://github.com/Utshab500/hermes-pages">View the repo</a>
-        </div>
-      </div>
-
-      <div class="art fade" aria-hidden="true">
-        <svg viewBox="0 0 460 396" role="img">
-          <defs>
-            <radialGradient id="glow" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="rgba(34,211,238,0.35)"/>
-              <stop offset="100%" stop-color="rgba(34,211,238,0)"/>
-            </radialGradient>
-            <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#22d3ee"/>
-              <stop offset="100%" stop-color="#a78bfa"/>
-            </linearGradient>
-          </defs>
-          <rect width="460" height="396" fill="#020617"/>
-          <circle cx="230" cy="180" r="150" fill="url(#glow)"/>
-          <g stroke="#1e293b" stroke-width="1" fill="none">
-            <circle cx="230" cy="180" r="118" stroke-dasharray="3 7"/>
-            <circle cx="230" cy="180" r="82"/>
-            <circle cx="230" cy="180" r="46"/>
-            <line x1="40" y1="180" x2="420" y2="180"/>
-            <line x1="230" y1="10" x2="230" y2="350"/>
-          </g>
-          <g fill="none" stroke="url(#edge)" stroke-width="1.6">
-            <path d="M 112 180 A 118 118 0 0 1 230 62"/>
-            <path d="M 348 180 A 118 118 0 0 1 230 298" opacity="0.55"/>
-          </g>
-          <g fill="#e2e8f0">
-            <circle cx="230" cy="180" r="6" fill="#22d3ee"/>
-            <circle cx="112" cy="180" r="4" fill="#a78bfa"/>
-            <circle cx="230" cy="62" r="4" fill="#34d399"/>
-            <circle cx="348" cy="180" r="4" fill="#a78bfa" opacity="0.8"/>
-            <circle cx="230" cy="298" r="4" fill="#fbbf24" opacity="0.85"/>
-          </g>
-          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b">
-            <text x="248" y="58">validate</text>
-            <text x="120" y="198">design</text>
-            <text x="238" y="316">publish</text>
-          </g>
-          <rect x="16" y="352" width="118" height="26" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
-          <text x="26" y="369" font-family="JetBrains Mono, monospace" font-size="10" fill="#34d399">PAGE OK</text>
-          <rect x="144" y="352" width="150" height="26" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
-          <text x="154" y="369" font-family="JetBrains Mono, monospace" font-size="10" fill="#22d3ee">no secrets found</text>
-        </svg>
-        <span class="label">fig. 01 — the pipeline</span>
-      </div>
+      <p class="eyebrow">preschool research · 20 Dec 2026</p>
+      <h1>Early years &amp; playgroup centres<br><span class="grad">within 1 km of 760107</span></h1>
+      <p class="lede">Preschools, childcare centres, kindergartens and playgroups close to <strong>Blk 107 Yishun Ring Road, Singapore 760107</strong>. Fees are the monthly <strong>foreign-child (“Others”)</strong> rate before subsidies, from ECDA-published listings; ratings are Google Maps values.</p>
     </header>
 
-    <section class="stats fade" aria-label="At a glance">
-      <div class="stat">
-        <div class="k">Repo</div>
-        <div class="v">hermes-pages<small>github.com/Utshab500</small></div>
-      </div>
-      <div class="stat">
-        <div class="k">Hosting</div>
-        <div class="v">GitHub Pages<small>branch main · root</small></div>
-      </div>
-      <div class="stat">
-        <div class="k">Published pages</div>
-        <div class="v">1<small>this landing page</small></div>
-      </div>
-      <div class="stat">
-        <div class="k">Pre-publish checks</div>
-        <div class="v">3<small>structure · file types · secrets</small></div>
-      </div>
+    <section class="stats" aria-label="At a glance">
+      <div class="stat"><div class="k">Centres with published fees</div><div class="v">14<small>within 1 km · ECDA listings</small></div></div>
+      <div class="stat"><div class="k">Fees range (foreigner)</div><div class="v">$450–$1,950<small>per month · full-day or session</small></div></div>
+      <div class="stat"><div class="k">Closest centre</div><div class="v">68 m<small>PCF Sparkletots @ Blk 107 (KN)</small></div></div>
+      <div class="stat"><div class="k">Also within 1 km</div><div class="v">7<small>fees by enquiry / no ECDA listing</small></div></div>
     </section>
 
-    <section id="how">
+    <section>
       <div class="sec-head">
-        <h2>How a page gets here</h2>
-        <p>three steps, one of them is a gate</p>
+        <h2>Centres with ECDA-published fees</h2>
+        <p>sorted by straight-line distance from Blk 107 Yishun Ring Rd</p>
       </div>
-      <div class="grid">
-        <div class="card">
-          <div class="num">01 / design</div>
-          <h3>Self-contained &amp; dark</h3>
-          <p>Inline CSS and inline SVG, no build step, no framework. Layouts are responsive and read cleanly from phone to desktop.</p>
-        </div>
-        <div class="card">
-          <div class="num">02 / validate</div>
-          <h3>Python gate</h3>
-          <p><code>validate_page.py</code> checks the doctype, title, viewport, tag balance and one <code>h1</code> — then scans every file for credential patterns. A failure blocks the publish.</p>
-        </div>
-        <div class="card">
-          <div class="num">03 / publish</div>
-          <h3>Commit to Pages</h3>
-          <p><code>publish_page.py</code> uploads through the GitHub contents API, enables Pages if needed, and prints the public URL.</p>
-        </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Distance</th>
+              <th>Fees for foreigners</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/st0348-pcf-sparkletots-preschool-chong-pang-blk-107-kn-yishun">PCF Sparkletots @ Chong Pang Blk 107</a>
+                <div><span class="tag aop">Anchor Operator</span><span class="tag sp">SPARK</span><span class="tag">Kindergarten</span></div></td>
+              <td class="addr">Blk 107 Yishun Ring Rd, #01-207</td>
+              <td class="dist">68 m<div class="bar"><i style="width:7%"></i></div></td>
+              <td class="fee">$364/mo<small>kindergarten session · foreigner</small><div class="fbar"><i style="width:19%"></i></div></td>
+              <td class="rate"><span class="star">4.0 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/st0072-pcf-sparkletots-preschool-chong-pang-blk-115b-cc-yishun">PCF Sparkletots @ Chong Pang Blk 115B</a>
+                <div><span class="tag aop">Anchor Operator</span><span class="tag sp">SPARK</span><span class="tag">Childcare</span></div></td>
+              <td class="addr">Blk 115B Yishun Ring Rd, #01-813</td>
+              <td class="dist">90 m<div class="bar"><i style="width:9%"></i></div></td>
+              <td class="fee">$1,172/mo<small>full-day (playgroup–K2) · foreigner</small><div class="fbar"><i style="width:60%"></i></div></td>
+              <td class="rate"><span class="none">—</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/pt9837-small-wonder-preschool-chong-pang-yishun-avenue-5">Small Wonder Preschool Chong Pang</a>
+                <div><span class="tag pop">Partner Operator</span><span class="tag sp">SPARK</span><span class="tag">Childcare</span></div></td>
+              <td class="addr">701A Yishun Ave 5, #03-02</td>
+              <td class="dist">313 m<div class="bar"><i style="width:31%"></i></div></td>
+              <td class="fee">$869/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:44%"></i></div></td>
+              <td class="rate"><span class="star">4.6 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/pt8414-little-footprints-schoolhouse-yishun-pte-ltd">Little Footprints Schoolhouse (Yishun 701)</a>
+                <div><span class="tag pop">Partner Operator</span><span class="tag sp">SPARK</span><span class="tag">Childcare</span></div></td>
+              <td class="addr">701A Yishun Ave 5, #02-04</td>
+              <td class="dist">313 m<div class="bar"><i style="width:31%"></i></div></td>
+              <td class="fee">$1,300/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:67%"></i></div></td>
+              <td class="rate"><span class="star">4.9 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/rc1759-tzu-chi-great-love-preschool-yishun">Tzu Chi Great Love Preschool (Yishun)</a>
+                <div><span class="tag pop">Partner Operator</span><span class="tag">Non-profit · Childcare</span></div></td>
+              <td class="addr">703 Yishun Ave 5, #01-270</td>
+              <td class="dist">391 m<div class="bar"><i style="width:39%"></i></div></td>
+              <td class="fee">$900/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:46%"></i></div></td>
+              <td class="rate"><span class="star">4.8 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/st0022-pcf-sparkletots-preschool-chong-pang-blk-142-cc-yishun">PCF Sparkletots @ Chong Pang Blk 142</a>
+                <div><span class="tag aop">Anchor Operator</span><span class="tag sp">SPARK</span><span class="tag">Childcare</span></div></td>
+              <td class="addr">142 Yishun Ring Rd, #01-38</td>
+              <td class="dist">434 m<div class="bar"><i style="width:43%"></i></div></td>
+              <td class="fee">$1,145.62/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:59%"></i></div></td>
+              <td class="rate"><span class="none">—</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/pt8853-greentree-children-community-pte-ltd-sembawang">Greentree Children Community (Infant Community)</a>
+                <div><span class="tag">Private · Childcare</span></div></td>
+              <td class="addr">15 Jalan Cherpen</td>
+              <td class="dist">520 m<div class="bar"><i style="width:52%"></i></div></td>
+              <td class="fee">Enquire<small>fees not published</small><div class="fbar"><i style="width:4%"></i></div></td>
+              <td class="rate"><span class="star">5.0 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/rc0920-kidz-meadow-childcare-and-development-centre-yishun">Kidz Meadow Childcare &amp; Development Centre (Yishun)</a>
+                <div><span class="tag pop">Partner Operator</span><span class="tag">Non-profit · Childcare</span></div></td>
+              <td class="addr">173 Yishun Ave 7, #01-817</td>
+              <td class="dist">673 m<div class="bar"><i style="width:67%"></i></div></td>
+              <td class="fee">$980/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:50%"></i></div></td>
+              <td class="rate"><span class="star">4.9 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/pt9611-first-step-montessori-house-pte-ltd-yishun">First Step Montessori House</a>
+                <div><span class="tag">Kindergarten · Montessori</span></div></td>
+              <td class="addr">716 Yishun St 71, #01-268</td>
+              <td class="dist">714 m<div class="bar"><i style="width:71%"></i></div></td>
+              <td class="fee">$450/mo<small>per session · same for all</small><div class="fbar"><i style="width:23%"></i></div></td>
+              <td class="rate"><span class="star">4.7 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/pt8743-small-wonder-preschool-yishun-street-71">Small Wonder Preschool Yishun (Street 71)</a>
+                <div><span class="tag pop">Partner Operator</span><span class="tag sp">SPARK</span><span class="tag">Childcare</span></div></td>
+              <td class="addr">716 Yishun St 71, #01-258</td>
+              <td class="dist">714 m<div class="bar"><i style="width:71%"></i></div></td>
+              <td class="fee">$1,600/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:82%"></i></div></td>
+              <td class="rate"><span class="star">5.0 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/st0355-pcf-sparkletots-preschool-nee-soon-central-blk-737-ds-yishun">PCF Sparkletots @ Nee Soon Central Blk 737</a>
+                <div><span class="tag aop">Anchor Operator</span><span class="tag">Childcare + Kindergarten</span></div></td>
+              <td class="addr">737 Yishun St 72, #01-99</td>
+              <td class="dist">724 m<div class="bar"><i style="width:72%"></i></div></td>
+              <td class="fee">$1,172/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:60%"></i></div></td>
+              <td class="rate"><span class="star">3.0 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/pt9723-greentree-montessori-children-cottage-sembawang">Greentree Montessori Children Cottage</a>
+                <div><span class="tag">Private · Childcare · Montessori</span></div></td>
+              <td class="addr">26 Jalan Shaer</td>
+              <td class="dist">724 m<div class="bar"><i style="width:72%"></i></div></td>
+              <td class="fee">$1,950/mo<small>full-day · same for all</small><div class="fbar"><i style="width:100%"></i></div></td>
+              <td class="rate"><span class="none">—</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://www.edufarm.com.sg/playgroup-north">Star Tots Playgroup (Edufarm)</a>
+                <div><span class="tag">Playgroup</span></div></td>
+              <td class="addr">Blk 157 Yishun St 11, #01-140</td>
+              <td class="dist">781 m<div class="bar"><i style="width:78%"></i></div></td>
+              <td class="fee">$190 + $40/mo<small>playgroup sessions · materials $40</small><div class="fbar"><i style="width:12%"></i></div></td>
+              <td class="rate"><span class="star">4.8 ★</span></td>
+            </tr>
+            <tr>
+              <td class="c-name"><a href="https://sgchildcare.com/centre/ym0080-my-world-preschool-ltd-yishun">My World Preschool @ Yishun</a>
+                <div><span class="tag aop">Anchor Operator</span><span class="tag sp">SPARK</span><span class="tag">Childcare</span></div></td>
+              <td class="addr">760 Yishun St 72, #01-314</td>
+              <td class="dist">986 m<div class="bar"><i style="width:99%"></i></div></td>
+              <td class="fee">$1,080/mo<small>full-day (PG–K2) · foreigner</small><div class="fbar"><i style="width:55%"></i></div></td>
+              <td class="rate"><span class="star">5.0 ★</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>How the fee column works.</strong> Figures are the monthly fee for a child who is <strong>not</strong> a Singapore Citizen or PR (“Others”), before any subsidy — foreign children do not receive ECDA subsidies. They are the ECDA-listed rates published via sgchildcare.com (checked 20 Dec 2026); most are GST-inclusive monthly fees, excluding registration fee and a one-month deposit. “Session” fees (First Step, PCF kindergarten) are for a 3-hour kindergarten programme, not full-day care. Always confirm the final quote — and visa/DP status — with the centre.
       </div>
     </section>
 
     <section>
       <div class="sec-head">
-        <h2>Published pages</h2>
-        <p>each lives in its own directory</p>
-      </div>
-      <div class="pages">
-        <a class="card page-card" href="./">
-          <span class="meta">/ · index.html · 2026-12-20</span>
-          <h3>Hermes Pages — landing</h3>
-          <p>This starter page: what the site is, how publishing works, and the guardrails in place.</p>
-          <span class="go">Open →</span>
-        </a>
-        <div class="card page-card">
-          <span class="meta">/ &lt;your-slug&gt; / · not yet requested</span>
-          <h3>The next one is yours</h3>
-          <p>Ask for a diagram, a report, a dashboard or a cheat-sheet and it lands here as its own page.</p>
-          <span class="go" style="color: var(--faint)">awaiting request…</span>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-head">
-        <h2>Guardrails</h2>
-        <p>what the validator enforces</p>
+        <h2>Also within 1 km — fees by enquiry</h2>
+        <p>listed on Google Maps, no ECDA fee listing found</p>
       </div>
       <div class="card">
-        <div class="chips">
-          <span class="chip ok">no secret values</span>
-          <span class="chip ok">doctype · lang · title</span>
-          <span class="chip ok">meta charset + viewport</span>
-          <span class="chip ok">balanced tags · one h1</span>
-          <span class="chip ok">≤ 2 MB per file</span>
-          <span class="chip no">tokens / keys / private keys</span>
-          <span class="chip no">.env · .pem · .sh · .py</span>
-          <span class="chip no">password or bearer literals</span>
-        </div>
-        <p class="note" style="margin-top: 1rem;">Pages are public. If something needs a credential to work, it does not belong on a static page — the page names the variable instead of ever containing a value.</p>
+        <ul class="plain">
+          <li><b>Kidszone Kindergarten</b> · 102 Yishun Ave 5 <span class="d">241 m</span> <span class="star">4.4 ★</span></li>
+          <li><b>Smiling Tot Childcare</b> · 142 Yishun Ring Rd <span class="d">428 m</span> <span class="none">—</span></li>
+          <li><b>Maplebear Sembawang</b> · 29 Jln Lengkok Sembawang <span class="d">539 m</span> <span class="star">4.9 ★</span></li>
+          <li><b>Ikko Learning Centre</b> · 156 Yishun St 11 <span class="d">728 m</span> <span class="none">—</span></li>
+          <li><b>The Caterpillar Clubhouse</b> · 8 Canberra Dr, #01-11 <span class="d">776 m</span> <span class="star">5.0 ★</span></li>
+          <li><b>PAP Nee Soon Central</b> · 738 Yishun St 72 <span class="d">788 m</span> <span class="none">—</span></li>
+          <li><b>Cherry Kidz Montessori</b> · Google lists 103 Yishun Ring Rd (226 m, no reviews); its ECDA licence (PT9430) is at 239 Yishun Ring Rd, 1.4 km — verify before visiting</li>
+        </ul>
+      </div>
+      <div class="note">
+        <strong>Not open to foreign children:</strong> MOE Kindergarten @ Yishun (500 Yishun Ring Road, 789 m) accepts Singapore Citizens and PRs only. PCF Sparkletots @ Blk 107 is a kindergarten-only site (no full-day childcare).
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Method &amp; sources</h2>
+        <p>how these numbers were produced</p>
+      </div>
+      <div class="card src">
+        <ul class="plain">
+          <li><b>Radius:</b> centres within 1,000 m straight-line (haversine) of Blk 107 Yishun Ring Road, postal 760107 — coordinates 1.43259, 103.82704 from OpenStreetMap/Nominatim.</li>
+          <li><b>Candidates:</b> Google Maps listings (“preschool”, “childcare”, “playgroup”, “kindergarten”, “montessori”, “infant care” near 760107), cross-checked against the ECDA-licensed centre directory.</li>
+          <li><b>Fees:</b> <a href="https://sgchildcare.com/area/yishun">sgchildcare.com</a> per-centre pages (source: ECDA listings, fees before subsidies, “Citizen / PR / Others” columns); <a href="https://www.edufarm.com.sg/payments">edufarm.com.sg</a> for Star Tots Playgroup; <a href="https://pcfsparkletots.org.sg/services/kindergarten/">pcfsparkletots.org.sg</a> for PCF kindergarten session rates.</li>
+          <li><b>Ratings:</b> Google Maps star ratings displayed on 20 Dec 2026. “—” means no rating shown.</li>
+          <li><b>Distances:</b> straight-line from the block coordinate; actual walking distance may be 10–30% longer.</li>
+        </ul>
       </div>
     </section>
 
     <footer>
       <span>built by Hermes · generated 2026-12-20</span>
-      <span><a href="https://github.com/Utshab500/hermes-pages">source</a> · <a href="../">all pages</a></span>
+      <span><a href="https://github.com/Utshab500/hermes-pages">source</a></span>
     </footer>
   </div>
 </body>
