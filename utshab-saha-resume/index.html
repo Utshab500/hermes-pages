@@ -378,13 +378,46 @@ section { padding: 26px 0 30px; }
             <p class="tools"><b>Toolbox</b> Hermes agent harness · Northflank · MCP (GitLab, Jira, Confluence) · Slack · Jira · MAIA · CodeGuard · Python</p>
           </div>
 
-          <ul>
-            <li><strong>LTA · IaC Engineer (Jul 2026 – Present):</strong> Terraform modules for CMK-encrypted AWS log collection; event-driven pipeline forwarding S3, CloudWatch, CloudTrail, Route 53 query logs and VPC Flow Logs through Lambda to Azure Sentinel over a private Route 53 Hosted Zone; KMS/CMK encryption and least-privilege IAM at every hop.</li>
-            <li><strong>UOB · Platform &amp; DevSecOps Lead (Dec 2025 – Jun 2026):</strong> application-agnostic Golden Path Helm charts for EKS and OpenShift AI workloads; gated Jenkins pipeline with JFrog, SonarQube and Trivy; Jenkins → GitLab CI migration; Bash semantic-version automation for app + Helm releases; Python post-deploy sanity checks; Oracle Liquibase change management; led two production go-lives.</li>
-            <li><strong>GenAI incident management SaaS · Platform Engineer (May 2025 – Oct 2025):</strong> hub-spoke multi-client Terraform (VPC, GKE, AlloyDB), Azure DevOps pipeline with GCR + Trivy + MS Teams gating, Golden Path Helm charts (Kong, Consul, Redis, Temporal, Vault, OpenSearch, Fluent-bit) with Flux CD GitOps.</li>
-            <li><strong>GovTech · DevSecOps Specialist (Oct 2022 – Sep 2025):</strong> Bamboo → GitLab CI migration with reusable templates adopted by 25 application teams across 3 environments, cutting build/deploy time 50%; Terraform for ECS, RDS, ElastiCache, Lambda, WAF, Global Accelerator and CloudWatch; Nexus IQ, Fortify and OIDC secretless multi-account AWS access; Lambda audit-logging across 25 RDS clusters with PII redaction and Slack alerts; automated FinOps reporting with 6-month trends and Gemini API attribution.</li>
-          </ul>
-          <p class="tools"><b>Toolbox</b> Terraform · AWS · GCP · Kubernetes · Helm · GitLab CI · Azure DevOps · Jenkins · Vault · Python · Bash</p>
+          <div class="subengage">
+            <p class="client"><strong>LTA · IaC Engineer (Terraform + AWS) (Jul 2026 – Present)</strong></p>
+            <ul>
+              <li>Interpreted the GovTech data-classification / sensitivity category governing the platform and configured all in-scope <strong>AWS</strong> services to emit the mandated logs, establishing a compliant, centralized security-logging baseline.</li>
+              <li>Provisioned secure, <strong>CMK</strong>-encrypted <strong>AWS</strong> log-collection infrastructure with <strong>Terraform</strong>, standardizing repeatable modules for centralized security log aggregation across multiple AWS services.</li>
+              <li>Engineered an event-driven pipeline forwarding S3, <strong>CloudWatch</strong>, <strong>CloudTrail</strong>, Route 53 query logs and <strong>VPC Flow Logs</strong> — dumped as <strong>CMK</strong>-encrypted .gz objects into S3, batch-processed by an <strong>AWS Lambda</strong> and forwarded to <strong>Azure Sentinel</strong> over a private connection via a <strong>Route 53 Private Hosted Zone</strong>.</li>
+              <li>Enforced <strong>KMS</strong>/<strong>CMK</strong> encryption at rest and least-privilege <strong>IAM</strong> across the log-forwarding path, enabling security-event observability for enterprise compliance.</li>
+            </ul>
+            <p class="tools"><b>Toolbox</b> Terraform · AWS (S3, Lambda, CloudWatch, CloudTrail, Route 53, VPC Flow Logs, KMS/CMK, IAM) · Azure Sentinel</p>
+          </div>
+
+          <div class="subengage">
+            <p class="client"><strong>UOB · Platform &amp; DevSecOps Lead (Dec 2025 – Jun 2026)</strong> — regulated banking environment</p>
+            <ul>
+              <li>Designed reusable, application-agnostic <strong>Helm</strong> charts (Golden Path) for <strong>AWS</strong> <strong>EKS</strong> and <strong>OpenShift</strong> AI workloads, handling platform nuances (AWS Target Group Binding on EKS vs Routes on OpenShift) across a hybrid Kubernetes estate.</li>
+              <li>Operated a gated <strong>Jenkins</strong> CI/CD pipeline in a regulated bank, integrating JFrog container registry, <strong>SonarQube</strong> (SAST/quality) and <strong>Trivy</strong> image scanning to block insecure builds at the gate; migrated pipeline components to <strong>GitLab CI</strong>.</li>
+              <li>Built Bash automation for semantic version management across application code and Helm packages; wrote Python post-deployment sanity checks (DB connectivity, LLM endpoint verification); owned Oracle DB change management with Liquibase; led two production go-lives.</li>
+            </ul>
+            <p class="tools"><b>Toolbox</b> Helm · AWS EKS · OpenShift · Jenkins · GitLab CI · JFrog · SonarQube · Trivy · JIRA · Bash · Python</p>
+          </div>
+
+          <div class="subengage">
+            <p class="client"><strong>GenAI-powered incident management SaaS · Platform Engineer (May 2025 – Oct 2025)</strong> — SEA telecom clients</p>
+            <ul>
+              <li>Built hub-spoke multi-client infrastructure with reusable <strong>Terraform</strong> modules (VPC, Subnet, Compute Address, Firewall, <strong>GKE</strong>, AlloyDB) using Terraform workspaces for multi-environment provisioning.</li>
+              <li>Designed an <strong>Azure DevOps</strong> pipeline with GCR, <strong>Trivy</strong> scanning and MS Teams integration that gates pipeline state on scan results and delivers real-time build updates.</li>
+              <li>Delivered Golden Path Helm templates (Kong, Consul, Redis, Temporal, <strong>Vault</strong>, OpenSearch, Fluent-bit) on GKE with GitOps via <strong>Flux CD</strong> — packaging multiple AI agents as a deployable product.</li>
+            </ul>
+            <p class="tools"><b>Toolbox</b> GCP (GKE, AlloyDB, VPC, PSC) · GitLab CI · Azure DevOps · Terraform · Trivy · Helm · Flux CD · Bash · Python</p>
+          </div>
+
+          <div class="subengage">
+            <p class="client"><strong>GovTech · DevSecOps Specialist (Oct 2022 – Sep 2025)</strong></p>
+            <ul>
+              <li>Migrated CI/CD from Bamboo to <strong>GitLab CI</strong> with reusable templates and a branching strategy adopted by 25 application teams (5–6 microservices each across 3 environments); parallelised jobs to cut build and deploy time by 50%.</li>
+              <li>Managed a distributed AWS architecture (<strong>ECS</strong>, <strong>RDS</strong>, ElastiCache, Lambda, <strong>WAF</strong>, Global Accelerator, CloudWatch) with Terraform; integrated <strong>Nexus IQ</strong> (SCA) and <strong>Fortify</strong> (SAST) and implemented <strong>OIDC</strong> for secretless multi-account access.</li>
+              <li>Built event-driven audit logging via Lambda across 25 RDS clusters (detect queries, redact PII, Slack alerts) and CloudWatch dashboards for CPU, memory and DB disk; automated monthly FinOps reporting with 6-month trends and Gemini API cost attribution.</li>
+            </ul>
+            <p class="tools"><b>Toolbox</b> AWS (ECS, ECR, RDS, Lambda, CloudWatch, WAF) · GitLab CI · Terraform · Trivy · Nexus IQ · Fortify · Helm · Flux · Gemini API · Bash · Python</p>
+          </div>
         </article>
 
         <article class="job">
