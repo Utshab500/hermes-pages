@@ -298,7 +298,7 @@ section { padding: 26px 0 30px; }
         <h2>At a glance</h2>
         <ul class="fact-list">
           <li><span class="fact-label">Based</span><span class="fact-val">Singapore</span></li>
-          <li><span class="fact-label">Current</span><span class="fact-val">Tech Architecture Assoc Manager, Accenture</span></li>
+          <li><span class="fact-label">Current</span><span class="fact-val">FDE, Ministry of Digital Development and Information (MDDI)</span></li>
           <li><span class="fact-label">Clouds</span><span class="fact-val">AWS · GCP · OpenShift</span></li>
           <li><span class="fact-label">Certs</span><span class="fact-val">AWS CCP · RHCE · RHCSA</span></li>
           <li><span class="fact-label">Focus</span><span class="fact-val">Terraform · Kubernetes · CI/CD security · observability</span></li>
@@ -322,7 +322,7 @@ section { padding: 26px 0 30px; }
         <div class="panel">
           <p>DevSecOps and Platform Engineering specialist with <strong>8+ years of hands-on production experience</strong> across multi-cloud infrastructure (AWS, GCP), Kubernetes orchestration (EKS, GKE, OpenShift, ECS), and secure CI/CD automation on Jenkins, GitLab CI and Azure DevOps.</p>
           <p>I embed security tooling — SAST, SCA, container image scanning — directly into gated delivery pipelines, provision modular infrastructure as code with Terraform, and work with secret management, IAM least-privilege, CMK encryption and network policies in regulated banking and government environments.</p>
-          <p>Currently building Terraform-provisioned, event-driven log-forwarding pipelines feeding a SIEM (Azure Sentinel) for centralized security monitoring. I also build self-service platform capabilities (Golden Path Helm charts, GitOps with Flux) adopted by 25+ application teams, with observability, FinOps and GenAI-powered operational tooling — backed by strong Linux administration (RHCE/RHCSA) and Bash/Python scripting.</p>
+          <p>Currently a Forward Deployed Engineer at Singapore's Ministry of Digital Development and Information (MDDI), building an <strong>AI-enabled security auto-remediation</strong> solution — running the Hermes agent harness on Northflank and developing its plugin framework. Before that: Terraform-provisioned, event-driven log-forwarding pipelines feeding a SIEM (Azure Sentinel); self-service platform capabilities (Golden Path Helm charts, GitOps with Flux) adopted by 25+ application teams; observability, FinOps and GenAI-powered operational tooling — backed by strong Linux administration (RHCE/RHCSA) and Bash/Python scripting.</p>
         </div>
         <div class="panel">
           <div class="tag-cloud" aria-label="Certifications and focus areas">
@@ -350,10 +350,25 @@ section { padding: 26px 0 30px; }
       <div class="section-head">
         <span class="kicker">02</span>
         <h2 id="exp-title">Experience</h2>
-        <p>8+ years, four organisations, mostly regulated.</p>
+        <p>8+ years across government, banking and telecom.</p>
       </div>
 
       <div class="timeline">
+        <article class="job">
+          <div class="job-top">
+            <h3>Forward Deployed Engineer <span class="org">· Ministry of Digital Development and Information (MDDI)</span></h3>
+            <span class="when">Nov 2026 — Present</span>
+          </div>
+          <p class="client">Security auto-remediation, AI-enabled — agent harness on Northflank, plugin framework for remediation capabilities</p>
+          <ul>
+            <li><strong>AI-enabled security auto-remediation:</strong> building an agent-driven remediation workflow for cloud security findings — the agent triages misconfigurations, drafts minimal Terraform/IAM/policy fixes and executes through guardrails (dry-run first, scoped credentials, human approval for high-risk changes), with an auditable record of every action.</li>
+            <li><strong>Agent harness on Northflank:</strong> deployed and operated the Hermes agent harness on Northflank — containerised runtime, persistent workspace, secret injection and egress controls — as the execution platform for the remediation agents.</li>
+            <li><strong>Harness plugin development:</strong> designing the plugin framework that packages domain capabilities (cloud read/apply APIs, ticketing, policy checks) as installable, permission-scoped plugins, so new remediation skills ship without touching the agent core.</li>
+            <li><strong>Applied learning:</strong> the same harness, plugin and guardrail patterns are what power this site's authoring assistant — dogfooding the platform being built for the client.</li>
+          </ul>
+          <p class="tools"><b>Toolbox</b> Hermes agent harness · Northflank · Terraform · AWS · Python · LLM tool-calling</p>
+        </article>
+
         <article class="job">
           <div class="job-top">
             <h3>Tech Architecture Assoc Manager <span class="org">· Accenture</span></h3>
@@ -477,9 +492,9 @@ section { padding: 26px 0 30px; }
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z"/></svg>
             linkedin.com/in/utshab-saha
           </a>
-          <a href="Utshab-Saha-Resume.pdf" target="_blank" rel="noopener">
+          <a href="resume.html">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-            View resume in browser
+            View print-ready resume page
           </a>
         </div>
       </div>
