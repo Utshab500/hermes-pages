@@ -198,6 +198,9 @@ section { padding: 26px 0 30px; }
 .job li strong { color: var(--text); font-weight: 600; }
 .tools { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 10px; }
 .tools b { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-right: 6px; }
+.subengage { border-left: 2px solid var(--border); padding-left: 16px; margin: 12px 0 16px; }
+.subengage .client { margin-top: 0; }
+.subengage .tools { margin-bottom: 0; }
 
 /* skills */
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
@@ -298,7 +301,7 @@ section { padding: 26px 0 30px; }
         <h2>At a glance</h2>
         <ul class="fact-list">
           <li><span class="fact-label">Based</span><span class="fact-val">Singapore</span></li>
-          <li><span class="fact-label">Current</span><span class="fact-val">FDE, Ministry of Digital Development and Information (MDDI)</span></li>
+          <li><span class="fact-label">Current</span><span class="fact-val">FDE, MDDI — via Accenture</span></li>
           <li><span class="fact-label">Clouds</span><span class="fact-val">AWS · GCP · OpenShift</span></li>
           <li><span class="fact-label">Certs</span><span class="fact-val">AWS CCP · RHCE · RHCSA</span></li>
           <li><span class="fact-label">Focus</span><span class="fact-val">Terraform · Kubernetes · CI/CD security · observability</span></li>
@@ -358,26 +361,23 @@ section { padding: 26px 0 30px; }
       <div class="timeline">
         <article class="job">
           <div class="job-top">
-            <h3>Forward Deployed Engineer <span class="org">· Ministry of Digital Development and Information (MDDI)</span></h3>
-            <span class="when">Nov 2026 — Present</span>
-          </div>
-          <p class="client">AI security remediation plugin for GovTech's Vibe Coding platform — Hermes harness on Northflank, MCP integrations</p>
-          <ul>
-            <li><strong>AI security remediation on GovTech's Vibe Coding platform:</strong> building the remediation plugin for the government-wide AI coding platform — it consumes security reports from <strong>MAIA</strong> (AI-driven penetration testing), <strong>CodeGuard</strong> (agentic source-code analysis), <strong>SSP</strong> and <strong>TRA</strong>, identifies findings that are auto-fixable, applies the fixes, and escalates the remainder for human review via <strong>Slack</strong> and <strong>Jira</strong>.</li>
-            <li><strong>Agent harness on Northflank:</strong> deployed and operated the Hermes agent harness on Northflank — containerised runtime, persistent workspace, secret injection and egress controls — as the execution platform for the remediation agents.</li>
-            <li><strong>Harness plugin development:</strong> developing the plugin framework that packages domain capabilities (report intake, repository fixes, ticket creation, escalation) as installable, permission-scoped plugins, so new remediation skills ship without touching the agent core.</li>
-            <li><strong>MCP integrations:</strong> connected <strong>GitLab</strong>, <strong>Jira</strong> and <strong>Confluence</strong> through MCP tool servers so remediation and escalation act on live repository, ticket and documentation context.</li>
-            <li><strong>Applied learning:</strong> the same harness, plugin and MCP patterns power this site's authoring assistant — dogfooding the platform being built for the client.</li>
-          </ul>
-          <p class="tools"><b>Toolbox</b> Hermes agent harness · Northflank · MCP (GitLab, Jira, Confluence) · Slack · Jira · MAIA · CodeGuard · Python</p>
-        </article>
-
-        <article class="job">
-          <div class="job-top">
             <h3>Tech Architecture Assoc Manager <span class="org">· Accenture</span></h3>
             <span class="when">Oct 2022 — Present</span>
           </div>
-          <p class="client">Four client engagements in parallel programme work: LTA (Singapore), UOB, a SEA telecom GenAI SaaS, and GovTech.</p>
+          <p class="client">Client engagements through Accenture: MDDI (current), LTA (Singapore), UOB, a SEA telecom GenAI SaaS, and GovTech.</p>
+
+          <div class="subengage">
+            <p class="client"><strong>MDDI · Forward Deployed Engineer (Nov 2026 – Present)</strong> — AI security remediation plugin for GovTech's Vibe Coding platform</p>
+            <ul>
+              <li><strong>AI security remediation on GovTech's Vibe Coding platform:</strong> building the remediation plugin for the government-wide AI coding platform — it consumes security reports from <strong>MAIA</strong> (AI-driven penetration testing), <strong>CodeGuard</strong> (agentic source-code analysis), <strong>SSP</strong> and <strong>TRA</strong>, identifies findings that are auto-fixable, applies the fixes, and escalates the remainder for human review via <strong>Slack</strong> and <strong>Jira</strong>.</li>
+              <li><strong>Agent harness on Northflank:</strong> deployed and operated the Hermes agent harness on Northflank — containerised runtime, persistent workspace, secret injection and egress controls — as the execution platform for the remediation agents.</li>
+              <li><strong>Harness plugin development:</strong> developing the plugin framework that packages domain capabilities (report intake, repository fixes, ticket creation, escalation) as installable, permission-scoped plugins, so new remediation skills ship without touching the agent core.</li>
+              <li><strong>MCP integrations:</strong> connected <strong>GitLab</strong>, <strong>Jira</strong> and <strong>Confluence</strong> through MCP tool servers so remediation and escalation act on live repository, ticket and documentation context.</li>
+              <li><strong>Applied learning:</strong> the same harness, plugin and MCP patterns power this site's authoring assistant — dogfooding the platform being built for the client.</li>
+            </ul>
+            <p class="tools"><b>Toolbox</b> Hermes agent harness · Northflank · MCP (GitLab, Jira, Confluence) · Slack · Jira · MAIA · CodeGuard · Python</p>
+          </div>
+
           <ul>
             <li><strong>LTA · IaC Engineer (Jul 2026 – Present):</strong> Terraform modules for CMK-encrypted AWS log collection; event-driven pipeline forwarding S3, CloudWatch, CloudTrail, Route 53 query logs and VPC Flow Logs through Lambda to Azure Sentinel over a private Route 53 Hosted Zone; KMS/CMK encryption and least-privilege IAM at every hop.</li>
             <li><strong>UOB · Platform &amp; DevSecOps Lead (Dec 2025 – Jun 2026):</strong> application-agnostic Golden Path Helm charts for EKS and OpenShift AI workloads; gated Jenkins pipeline with JFrog, SonarQube and Trivy; Jenkins → GitLab CI migration; Bash semantic-version automation for app + Helm releases; Python post-deploy sanity checks; Oracle Liquibase change management; led two production go-lives.</li>
