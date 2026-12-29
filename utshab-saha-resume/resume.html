@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utshab Saha — Resume</title>
+<meta name="description" content="Resume of Utshab Saha — DevSecOps &amp; Platform Engineering, with AI-enabled security remediation work at MDDI.">
+<style>
+:root {
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #d7dde7;
+  --accent: #0f766e;
+  --page: #ffffff;
+}
+* { box-sizing: border-box; }
+html { background: #eef1f5; }
+body {
+  margin: 0;
+  font-family: 'Inter', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  color: var(--ink);
+  font-size: 10.2pt;
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto;
+  padding: 14mm 15mm 12mm;
+  background: var(--page);
+  box-shadow: 0 10px 34px rgba(15, 23, 42, .16);
+}
+.toolbar {
+  position: fixed; right: 20px; top: 16px; display: flex; gap: 8px; z-index: 10;
+}
+.toolbar a, .toolbar button {
+  font: inherit; font-size: 12.5px; font-weight: 600; color: #fff; background: var(--accent);
+  border: 0; border-radius: 9px; padding: 9px 14px; text-decoration: none; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+}
+.toolbar a.ghost { color: var(--ink); background: #fff; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 12px; }
+h1 { font-size: 24pt; letter-spacing: .02em; margin: 0; line-height: 1.05; text-transform: uppercase; }
+.subtitle { font-size: 10.5pt; color: var(--accent); font-weight: 600; margin: 3px 0 6px; letter-spacing: .01em; }
+.contact { font-size: 9.2pt; color: var(--muted); }
+.contact a { color: var(--muted); text-decoration: none; }
+h2 {
+  font-size: 9.6pt; letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 6px;
+  padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--ink);
+}
+p { margin: 0 0 6px; }
+.summary { text-align: justify; }
+table.skills { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+table.skills td { vertical-align: top; padding: 2px 0; border: 0; }
+table.skills td.k { width: 33%; font-weight: 600; padding-right: 10px; color: var(--ink); }
+table.skills td.v { color: #1f2937; }
+.job { margin-bottom: 10px; }
+.job-head, .client { break-after: avoid; page-break-after: avoid; }
+.job-head, .client { break-inside: avoid; page-break-inside: avoid; }
+li { break-inside: avoid; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.job-title { font-weight: 700; font-size: 10.6pt; }
+.job-title .org { color: var(--accent); }
+.job-when { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+.client { margin: 5px 0 2px; font-size: 9.4pt; font-weight: 600; }
+.client .role { font-weight: 500; color: var(--muted); }
+.client .dates { font-weight: 500; color: var(--muted); }
+.client .tag { color: var(--accent); }
+ul { margin: 2px 0 5px; padding-left: 15px; }
+li { margin-bottom: 2.5px; font-size: 9.4pt; color: #1f2937; }
+li strong { color: var(--ink); }
+.tools { font-size: 8.8pt; color: var(--muted); margin: 1px 0 6px; }
+.tools b { color: var(--accent); text-transform: uppercase; letter-spacing: .04em; font-size: 8pt; margin-right: 4px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.small-list { margin: 0; padding-left: 15px; }
+.small-list li { margin-bottom: 2px; font-size: 9.3pt; }
+.edu-line { font-size: 9.5pt; margin-bottom: 3px; }
+.edu-line .school { font-weight: 600; }
+.edu-line .meta { color: var(--muted); }
+.foot-note { margin-top: 10px; font-size: 8.6pt; color: var(--muted); }
+
+@media print {
+  html, body { background: #fff; }
+  body { font-size: 9.8pt; }
+  .page {
+    width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none;
+  }
+  .toolbar { display: none; }
+  @page { size: A4; margin: 12mm 13mm; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+}
+@media screen and (max-width: 820px) {
+  .page { width: auto; margin: 0; padding: 18px 16px 28px; min-height: 100vh; }
+  .toolbar { position: static; padding: 14px 16px 0; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="ghost" href="./">Portfolio</a>
+  <a href="Utshab-Saha-Resume.pdf" download="Utshab-Saha-Resume.pdf">Download PDF</a>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<main class="page">
+  <header>
+    <h1>Utshab Saha</h1>
+    <div class="subtitle">DevSecOps &amp; Platform Engineering · Forward Deployed Engineer</div>
+    <div class="contact">
+      <a href="mailto:utshab500@gmail.com">utshab500@gmail.com</a> · +65-8184-2269 · +91-8274-946896 ·
+      <a href="https://www.linkedin.com/in/utshab-saha">linkedin.com/in/utshab-saha</a> · Singapore
+    </div>
+  </header>
+
+  <section aria-labelledby="summary-h">
+    <h2 id="summary-h">Professional summary</h2>
+    <p class="summary">DevSecOps and Platform Engineering specialist with 8+ years of hands-on production experience across multi-cloud infrastructure (AWS, GCP), Kubernetes orchestration (EKS, GKE, OpenShift, ECS), and secure CI/CD automation on Jenkins, GitLab CI and Azure DevOps. Proven record embedding security tooling (SAST, SCA, container image scanning) directly into gated delivery pipelines, provisioning modular infrastructure as code with Terraform, and managing secret management, IAM least-privilege, CMK encryption and network policies in regulated banking and government environments. Currently a Forward Deployed Engineer at the Ministry of Digital Development and Information (MDDI), building an AI-enabled security auto-remediation solution on the Hermes agent harness — containerised on Northflank — and developing its harness plugin framework. Experienced building self-service platform capabilities (Golden Path Helm charts, GitOps with Flux) adopted by 25+ application teams, with observability, FinOps and GenAI-powered operational tooling. Strong Linux administration (RHCE/RHCSA) and scripting in Bash and Python.</p>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h">Core technical skills</h2>
+    <table class="skills">
+      <tr><td class="k">Cloud platforms</td><td class="v">AWS (production), GCP (production) — VPC, IAM, multi-account OIDC, WAF, Route 53 private hosted zones</td></tr>
+      <tr><td class="k">Containers &amp; orchestration</td><td class="v">Kubernetes (EKS, GKE), OpenShift, AWS ECS, Docker lifecycle, Helm, distroless &amp; multi-stage images</td></tr>
+      <tr><td class="k">Infrastructure as Code</td><td class="v">Terraform (modular, reusable modules, workspaces, hub-spoke multi-tenant)</td></tr>
+      <tr><td class="k">CI/CD &amp; GitOps</td><td class="v">GitLab CI, Azure DevOps, GCP Cloud Build, Flux CD, Jenkins</td></tr>
+      <tr><td class="k">Security scanning &amp; tooling</td><td class="v">SonarQube (SAST/quality), Fortify (SAST), Nexus IQ (SCA), Trivy, Twistlock (container image scanning), JFrog Artifactory, secretless OIDC</td></tr>
+      <tr><td class="k">Secret mgmt &amp; networking</td><td class="v">HashiCorp Vault, AWS Secrets/OIDC, IAM least-privilege; Kong &amp; Consul (service mesh/ingress), network policies</td></tr>
+      <tr><td class="k">Observability &amp; SIEM</td><td class="v">AWS CloudWatch (dashboards, alerting), CloudTrail, VPC Flow Logs, OpenSearch, Fluent-bit, event-driven audit logging; SIEM log forwarding to Azure Sentinel</td></tr>
+      <tr><td class="k">AI &amp; agentic engineering</td><td class="v">LLM agent harness deployment (Hermes), harness plugin development, guardrailed tool execution, human-in-the-loop remediation workflows, Gemini API automation</td></tr>
+      <tr><td class="k">OS &amp; scripting</td><td class="v">Linux administration (RHCE, RHCSA), Bash, Python, JavaScript</td></tr>
+      <tr><td class="k">FinOps &amp; GenAI</td><td class="v">AWS Cost &amp; Usage Reporting, Gemini API cost analysis; leadership &amp; stakeholder management</td></tr>
+    </table>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <h2 id="exp-h">Work experience</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Tech Architecture Assoc Manager <span class="org">| Accenture</span></div>
+        <div class="job-when">Oct 2022 – Present</div>
+      </div>
+
+      <div class="client"><span class="tag">Client — Ministry of Digital Development and Information (MDDI), Singapore</span> · Forward Deployed Engineer (FDE) <span class="dates">Nov 2026 – Present</span></div>
+      <ul>
+        <li><strong>AI-enabled security auto-remediation:</strong> Building an agent-driven remediation workflow for cloud security findings — the agent triages misconfigurations, drafts minimal Terraform/IAM/policy fixes, and executes through guardrails (dry-run first, scoped credentials, human approval for high-risk changes) with an auditable record of every action.</li>
+        <li><strong>Agent harness on Northflank:</strong> Deployed and operated the Hermes agent harness on Northflank — containerised runtime, persistent workspace, secret injection and egress controls — as the execution platform for the remediation agents.</li>
+        <li><strong>Harness plugin development:</strong> Designing the plugin framework that packages domain capabilities (cloud read/apply APIs, ticketing, policy checks) as installable, permission-scoped plugins so new remediation skills ship without touching the agent core.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> Hermes agent harness · Northflank · Terraform · AWS · Python · LLM tool-calling · guardrails</div>
+
+      <div class="client"><span class="tag">Client — Land Transport Authority of Singapore (LTA)</span> · IaC Engineer (Terraform + AWS) <span class="dates">Jul 2026 – Present</span></div>
+      <ul>
+        <li>Interpreted the GovTech data-classification / sensitivity category governing the platform and configured all in-scope <strong>AWS</strong> services to emit the mandated logs, establishing a compliant, centralised security-logging baseline.</li>
+        <li>Provisioned secure, <strong>CMK</strong>-encrypted <strong>AWS</strong> log-collection infrastructure with <strong>Terraform</strong>, standardising repeatable modules for centralised security log aggregation across multiple <strong>AWS</strong> services.</li>
+        <li>Engineered an event-driven pipeline that forwards logs from S3, <strong>CloudWatch</strong>, <strong>CloudTrail</strong>, Route 53 query logs and <strong>VPC Flow Logs</strong> — dumped as <strong>CMK</strong>-encrypted .gz objects into S3, batch-processed by an <strong>AWS Lambda</strong> and forwarded to <strong>Azure Sentinel</strong> over a private connection via a <strong>Route 53 Private Hosted Zone</strong>.</li>
+        <li>Enforced <strong>KMS</strong>/<strong>CMK</strong> encryption at rest and least-privilege <strong>IAM</strong> across the log-forwarding path, enabling security-event observability for enterprise compliance.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> Terraform · AWS (S3, Lambda, CloudWatch, CloudTrail, Route 53, VPC Flow Logs, KMS/CMK, IAM) · Azure Sentinel</div>
+
+      <div class="client"><span class="tag">Client — UOB (regulated banking environment)</span> · Platform &amp; DevSecOps Lead <span class="dates">Dec 2025 – Jun 2026</span></div>
+      <ul>
+        <li>Designed reusable, application-agnostic <strong>Helm</strong> charts (Golden Path) for <strong>AWS</strong> <strong>EKS</strong> and <strong>OpenShift</strong> AI workloads, handling platform nuances (AWS Target Group Binding on EKS vs Routes on OpenShift) across a hybrid Kubernetes estate.</li>
+        <li>Operated a gated <strong>Jenkins</strong> CI/CD pipeline in a regulated bank, integrating JFrog container registry, <strong>SonarQube</strong> (SAST/quality) and <strong>Trivy</strong> image scanning to block insecure builds at the gate; migrated pipeline components to <strong>GitLab CI</strong>.</li>
+        <li>Built Bash automation for semantic version management across application code and Helm packages; wrote Python post-deployment sanity checks (DB connectivity, LLM endpoint verification); owned Oracle DB change management with Liquibase; led two production go-lives.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> Helm · AWS EKS · OpenShift · Jenkins · GitLab CI · JFrog · SonarQube · Trivy · JIRA · Bash · Python</div>
+
+      <div class="client"><span class="tag">Client — GenAI-powered incident management SaaS (SEA telecom clients)</span> · Platform Engineer <span class="dates">May 2025 – Oct 2025</span></div>
+      <ul>
+        <li>Built hub-spoke multi-client infrastructure with reusable <strong>Terraform</strong> modules (VPC, Subnet, Compute Address, Firewall, <strong>GKE</strong>, AlloyDB) using Terraform workspaces for multi-environment provisioning.</li>
+        <li>Designed an <strong>Azure DevOps</strong> pipeline with GCR, <strong>Trivy</strong> scanning and MS Teams integration that gates pipeline state on scan results and delivers real-time build updates.</li>
+        <li>Delivered Golden Path Helm templates (Kong, Consul, Redis, Temporal, <strong>Vault</strong>, OpenSearch, Fluent-bit) on GKE with GitOps via <strong>Flux CD</strong> — packaging multiple AI agents as a deployable product.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> GCP (GKE, AlloyDB, VPC, PSC) · GitLab CI · Azure DevOps · Terraform · Trivy · Helm · Flux CD · Bash · Python</div>
+
+      <div class="client"><span class="tag">Client — GovTech</span> · DevSecOps Specialist <span class="dates">Oct 2022 – Sep 2025</span></div>
+      <ul>
+        <li>Migrated CI/CD from Bamboo to <strong>GitLab CI</strong> with reusable templates and a branching strategy adopted by 25 application teams (5–6 microservices each across 3 environments); parallelised jobs to cut build and deploy time by 50%.</li>
+        <li>Managed a distributed AWS architecture (<strong>ECS</strong>, <strong>RDS</strong>, ElastiCache, Lambda, <strong>WAF</strong>, Global Accelerator, CloudWatch) with Terraform; integrated <strong>Nexus IQ</strong> (SCA) and <strong>Fortify</strong> (SAST) and implemented <strong>OIDC</strong> for secretless multi-account access.</li>
+        <li>Built event-driven audit logging via Lambda across 25 RDS clusters (detect queries, redact PII, Slack alerts) and CloudWatch dashboards for CPU, memory and DB disk; automated monthly FinOps reporting with 6-month trends and Gemini API cost attribution.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> AWS (ECS, ECR, RDS, Lambda, CloudWatch, WAF) · GitLab CI · Terraform · Trivy · Nexus IQ · Fortify · Helm · Flux · Gemini API · Bash · Python</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Senior Consultant <span class="org">| PwC</span></div>
+        <div class="job-when">Feb 2021 – Oct 2022</div>
+      </div>
+      <div class="client"><span class="tag">Client — PwC US</span> · Platform &amp; DevOps Engineer + Delivery Lead</div>
+      <ul>
+        <li>Extended the container platform to auto-detect vulnerable base images in Dockerfiles and replace them with hardened Golden Images via a central config, auto-raising pull requests to developers and reducing security-fix effort per release.</li>
+        <li>Built, patched and republished hardened Golden Images from CVE reports across Debian, Alpine and Google Distroless with Node.js/Python/Java runtimes — removing vulnerable binaries, restricting privileged access and tuning Linux capabilities; distroless multi-stage Dockerfiles became the client default.</li>
+        <li>Built an end-to-end Azure DevOps pipeline for Docker images with periodic Twistlock scans and Golden Image publication to JFrog Artifactory; led a team of three, owned the scrum board and drove backlog estimation.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> Docker · Azure DevOps · Twistlock · JFrog · Git · Python</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Associate SDE <span class="org">| Publicis Sapient</span></div>
+        <div class="job-when">Jul 2019 – Feb 2021</div>
+      </div>
+      <div class="client"><span class="tag">Client — Unilever</span> · Cloud DevOps Engineer</div>
+      <ul>
+        <li>Containerised and migrated legacy applications (PHP CodeIgniter, WordPress, Drupal, Magento) across Unilever brands onto AWS ECS clusters, with cross-region database migrations.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> Docker · AWS (ECS, RDS) · Git</div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">High-Level Programmer <span class="org">| Kolkata Police</span></div>
+        <div class="job-when">Aug 2017 – Jan 2019</div>
+      </div>
+      <ul>
+        <li>Built backend REST APIs and UI for a high-availability case-management system used by 80+ police stations; administered in-house Linux servers (Nginx, Apache), database permissions and backups.</li>
+      </ul>
+      <div class="tools"><b>Tools</b> Python · Oracle 11g · Nginx · Apache · Ubuntu · JavaScript · Git</div>
+    </article>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <p class="edu-line"><span class="school">Jadavpur University, Kolkata</span> — Master of Computer Technology; GPA 8.35 <span class="meta">· Jul 2016 – May 2019</span></p>
+    <p class="edu-line"><span class="school">West Bengal University of Technology, Kolkata</span> — B.Sc. Computer Science; GPA 8.35 <span class="meta">· Jul 2012 – May 2016</span></p>
+  </section>
+
+  <section aria-labelledby="cert-h">
+    <h2 id="cert-h">Certifications &amp; continuing education</h2>
+    <ul class="small-list">
+      <li><strong>Cloud &amp; infra:</strong> AWS Certified Cloud Practitioner; Red Hat Certified Engineer (RHCE with Ansible); Red Hat Certified System Administrator (RHCSA)</li>
+      <li><strong>AI / agentic:</strong> AI Fluency &amp; Claude 101 (Anthropic, 2026); Multi-Agent Systems, Building Agents, Agentic AI Fluency (Udacity, 2026); Reinvention with Agentic AI (Accenture × Stanford HAI, 2026)</li>
+      <li><strong>Full stack:</strong> Accenture Full Stack Forward Deployed Engineer (FDE)</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
