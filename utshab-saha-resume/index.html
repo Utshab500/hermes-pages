@@ -322,7 +322,7 @@ section { padding: 26px 0 30px; }
         <div class="panel">
           <p>DevSecOps and Platform Engineering specialist with <strong>8+ years of hands-on production experience</strong> across multi-cloud infrastructure (AWS, GCP), Kubernetes orchestration (EKS, GKE, OpenShift, ECS), and secure CI/CD automation on Jenkins, GitLab CI and Azure DevOps.</p>
           <p>I embed security tooling — SAST, SCA, container image scanning — directly into gated delivery pipelines, provision modular infrastructure as code with Terraform, and work with secret management, IAM least-privilege, CMK encryption and network policies in regulated banking and government environments.</p>
-          <p>Currently a Forward Deployed Engineer at Singapore's Ministry of Digital Development and Information (MDDI), building an <strong>AI-enabled security auto-remediation</strong> solution — running the Hermes agent harness on Northflank and developing its plugin framework. Before that: Terraform-provisioned, event-driven log-forwarding pipelines feeding a SIEM (Azure Sentinel); self-service platform capabilities (Golden Path Helm charts, GitOps with Flux) adopted by 25+ application teams; observability, FinOps and GenAI-powered operational tooling — backed by strong Linux administration (RHCE/RHCSA) and Bash/Python scripting.</p>
+          <p>Currently a Forward Deployed Engineer at Singapore's Ministry of Digital Development and Information (MDDI), building the AI security-remediation plugin for GovTech's government-wide <strong>Vibe Coding platform</strong> — it reads MAIA, CodeGuard, SSP and TRA reports, auto-fixes what it safely can and escalates the rest to Slack and Jira, running on the Hermes agent harness on Northflank with GitLab, Jira and Confluence over MCP. Before that: Terraform-provisioned, event-driven log-forwarding pipelines feeding a SIEM (Azure Sentinel); self-service platform capabilities (Golden Path Helm charts, GitOps with Flux) adopted by 25+ application teams; observability, FinOps and GenAI-powered operational tooling — backed by strong Linux administration (RHCE/RHCSA) and Bash/Python scripting.</p>
         </div>
         <div class="panel">
           <div class="tag-cloud" aria-label="Certifications and focus areas">
@@ -330,6 +330,8 @@ section { padding: 26px 0 30px; }
             <span class="tag accent">Kubernetes</span>
             <span class="tag accent">AWS</span>
             <span class="tag accent">GCP</span>
+            <span class="tag accent">Hermes</span>
+            <span class="tag accent">MCP</span>
             <span class="tag">GitLab CI</span>
             <span class="tag">Azure DevOps</span>
             <span class="tag">Helm</span>
@@ -359,14 +361,15 @@ section { padding: 26px 0 30px; }
             <h3>Forward Deployed Engineer <span class="org">· Ministry of Digital Development and Information (MDDI)</span></h3>
             <span class="when">Nov 2026 — Present</span>
           </div>
-          <p class="client">Security auto-remediation, AI-enabled — agent harness on Northflank, plugin framework for remediation capabilities</p>
+          <p class="client">AI security remediation plugin for GovTech's Vibe Coding platform — Hermes harness on Northflank, MCP integrations</p>
           <ul>
-            <li><strong>AI-enabled security auto-remediation:</strong> building an agent-driven remediation workflow for cloud security findings — the agent triages misconfigurations, drafts minimal Terraform/IAM/policy fixes and executes through guardrails (dry-run first, scoped credentials, human approval for high-risk changes), with an auditable record of every action.</li>
+            <li><strong>AI security remediation on GovTech's Vibe Coding platform:</strong> building the remediation plugin for the government-wide AI coding platform — it consumes security reports from <strong>MAIA</strong> (AI-driven penetration testing), <strong>CodeGuard</strong> (agentic source-code analysis), <strong>SSP</strong> and <strong>TRA</strong>, identifies findings that are auto-fixable, applies the fixes, and escalates the remainder for human review via <strong>Slack</strong> and <strong>Jira</strong>.</li>
             <li><strong>Agent harness on Northflank:</strong> deployed and operated the Hermes agent harness on Northflank — containerised runtime, persistent workspace, secret injection and egress controls — as the execution platform for the remediation agents.</li>
-            <li><strong>Harness plugin development:</strong> designing the plugin framework that packages domain capabilities (cloud read/apply APIs, ticketing, policy checks) as installable, permission-scoped plugins, so new remediation skills ship without touching the agent core.</li>
-            <li><strong>Applied learning:</strong> the same harness, plugin and guardrail patterns are what power this site's authoring assistant — dogfooding the platform being built for the client.</li>
+            <li><strong>Harness plugin development:</strong> developing the plugin framework that packages domain capabilities (report intake, repository fixes, ticket creation, escalation) as installable, permission-scoped plugins, so new remediation skills ship without touching the agent core.</li>
+            <li><strong>MCP integrations:</strong> connected <strong>GitLab</strong>, <strong>Jira</strong> and <strong>Confluence</strong> through MCP tool servers so remediation and escalation act on live repository, ticket and documentation context.</li>
+            <li><strong>Applied learning:</strong> the same harness, plugin and MCP patterns power this site's authoring assistant — dogfooding the platform being built for the client.</li>
           </ul>
-          <p class="tools"><b>Toolbox</b> Hermes agent harness · Northflank · Terraform · AWS · Python · LLM tool-calling</p>
+          <p class="tools"><b>Toolbox</b> Hermes agent harness · Northflank · MCP (GitLab, Jira, Confluence) · Slack · Jira · MAIA · CodeGuard · Python</p>
         </article>
 
         <article class="job">
