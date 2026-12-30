@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Agent Stack — System Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: white;
+    }
+    .container { max-width: 1560px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; }
+    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .pulse-dot {
+      width: 12px; height: 12px; background: #22d3ee; border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle { color: #94a3b8; font-size: 0.875rem; margin-left: 1.75rem; }
+    .diagram-container {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem;
+      border: 1px solid #1e293b;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 0.75rem;
+      border: 1px solid #1e293b;
+      padding: 1.25rem;
+    }
+    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.emerald { background: #34d399; }
+    .card-dot.violet { background: #a78bfa; }
+    .card-dot.amber { background: #fbbf24; }
+    .card-dot.rose { background: #fb7185; }
+    .card h3 { font-size: 0.875rem; font-weight: 600; }
+    .card ul { list-style: none; color: #94a3b8; font-size: 0.75rem; line-height: 1.6; }
+    .card li { margin-bottom: 0.375rem; }
+    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>Home Agent Stack</h1>
+      </div>
+      <p class="subtitle">agent-bond host · 7 Docker containers · LXD/k8s lab · GitLab diaries · 5 scheduled jobs</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1560 1000">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee" />
+          </marker>
+          <marker id="arrowhead-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185" />
+          </marker>
+          <marker id="arrowhead-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa" />
+          </marker>
+          <marker id="arrowhead-slate" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- ============ CONNECTIONS (behind boxes) ============ -->
+
+        <!-- user -> hermes -->
+        <line x1="252" y1="122" x2="321" y2="122" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead-cyan)"/>
+        <text x="286" y="114" fill="#94a3b8" font-size="8" text-anchor="middle">chat</text>
+
+        <!-- hermes -> bond -->
+        <line x1="687" y1="124" x2="711" y2="124" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead-cyan)"/>
+        <text x="699" y="116" fill="#22d3ee" font-size="7" text-anchor="middle">exec</text>
+
+        <!-- hermes -> gitlab-mcp -->
+        <line x1="687" y1="272" x2="711" y2="272" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead-violet)"/>
+        <text x="699" y="264" fill="#a78bfa" font-size="7" text-anchor="middle">mcp</text>
+
+        <!-- gitlab-mcp -> GitLab -->
+        <path d="M 1107 272 H 1132 V 664 H 570 V 736"
+              fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,4"
+              marker-end="url(#arrowhead-violet)"/>
+        <text x="860" y="658" fill="#a78bfa" font-size="8" text-anchor="middle">GitLab REST / MCP · commit &amp; read files</text>
+
+        <!-- hermes -> hosted services bus -->
+        <path d="M 325 432 H 312 V 688 H 1310 V 736" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <path d="M 952 688 V 736" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <path d="M 1185 688 V 736" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <text x="700" y="682" fill="#94a3b8" font-size="8" text-anchor="middle">hosted MCP + model API (HTTPS)</text>
+
+        <!-- bond -> host (sudo) -->
+        <path d="M 715 172 H 700 V 462" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrowhead-rose)"/>
+        <text x="694" y="452" fill="#fb7185" font-size="7" text-anchor="end">sudo</text>
+
+        <!-- you <- GitLab diaries -->
+        <path d="M 140 182 V 800 H 316" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <text x="152" y="812" fill="#94a3b8" font-size="8">read diaries</text>
+
+        <!-- ============ USER ============ -->
+        <rect x="30" y="80" width="222" height="104" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="141" y="112" fill="white" font-size="12" font-weight="600" text-anchor="middle">You</text>
+        <text x="141" y="132" fill="#94a3b8" font-size="9" text-anchor="middle">Discord DM</text>
+        <text x="141" y="150" fill="#94a3b8" font-size="8" text-anchor="middle">GitLab: utshab-home-agents</text>
+        <text x="141" y="168" fill="#64748b" font-size="7" text-anchor="middle">reads the diaries directly</text>
+
+        <!-- ============ HOST BOUNDARY ============ -->
+        <rect x="300" y="45" width="830" height="632" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="316" y="66" fill="#fbbf24" font-size="10" font-weight="600">HOST MACHINE · user agent-bond · Docker + LXD · sudo NOPASSWD</text>
+
+        <!-- ============ HERMES CONTAINER ============ -->
+        <rect x="325" y="85" width="360" height="360" rx="8" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="505" y="108" fill="white" font-size="11" font-weight="600" text-anchor="middle">hermes container — hermes-agent v1.0.4</text>
+        <text x="505" y="124" fill="#94a3b8" font-size="8" text-anchor="middle">model deepseek-v4-flash · upstream 3158e077</text>
+
+        <!-- sub-block 1 -->
+        <rect x="340" y="140" width="330" height="42" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="352" y="157" fill="white" font-size="9" font-weight="600">profiles</text>
+        <text x="352" y="172" fill="#94a3b8" font-size="8">default · gitlab-agent</text>
+
+        <!-- sub-block 2 -->
+        <rect x="340" y="189" width="330" height="42" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="352" y="206" fill="white" font-size="9" font-weight="600">skills · plugins</text>
+        <text x="352" y="221" fill="#94a3b8" font-size="8">62 skills · google, qqbot, weixin, mobile-app</text>
+
+        <!-- sub-block 3 -->
+        <rect x="340" y="238" width="330" height="42" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="352" y="255" fill="white" font-size="9" font-weight="600">MCP clients</text>
+        <text x="352" y="270" fill="#94a3b8" font-size="8">notion · composio (default) · gitlab-mcp (profile)</text>
+
+        <!-- sub-block 4 -->
+        <rect x="340" y="287" width="330" height="42" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="352" y="304" fill="white" font-size="9" font-weight="600">memory · persona</text>
+        <text x="352" y="319" fill="#94a3b8" font-size="8">MEMORY.md · USER.md · SOUL.md</text>
+
+        <!-- sub-block 5 -->
+        <rect x="340" y="336" width="330" height="42" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="352" y="353" fill="white" font-size="9" font-weight="600">cron · agent-diaries-refresh</text>
+        <text x="352" y="368" fill="#94a3b8" font-size="8">0 9 * * 1,4 · Asia/Singapore · 5 jobs total</text>
+
+        <!-- sub-block 6 -->
+        <rect x="340" y="385" width="330" height="42" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="352" y="402" fill="white" font-size="9" font-weight="600">delegation → leaf subagents</text>
+        <text x="352" y="417" fill="#94a3b8" font-size="8">bond_exec.py exec → host commands</text>
+
+        <!-- ============ BOND CONTAINER ============ -->
+        <rect x="715" y="85" width="392" height="122" rx="8" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="911" y="106" fill="white" font-size="10" font-weight="600" text-anchor="middle">bond container — Agent-Bond (hermes-agent)</text>
+        <text x="731" y="124" fill="#94a3b8" font-size="8">HERMES_HOME=/opt/data · volume hermes_bond-data</text>
+        <text x="731" y="139" fill="#94a3b8" font-size="8">44 skills · 5 plugins · no MCP · cron 02:00</text>
+        <text x="731" y="154" fill="#22d3ee" font-size="8">executes host commands: docker · lxc · sudo</text>
+        <text x="731" y="169" fill="#64748b" font-size="7">host-execution-guardrail plugin active</text>
+        <text x="731" y="195" fill="#64748b" font-size="7">host work for Hermes: package installs, k8s/LXD, containers</text>
+
+        <!-- ============ GITLAB MCP CONTAINER ============ -->
+        <rect x="715" y="222" width="392" height="100" rx="8" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="911" y="244" fill="white" font-size="10" font-weight="600" text-anchor="middle">gitlab-mcp container — zereight v3.2.0</text>
+        <text x="731" y="262" fill="#94a3b8" font-size="8">HTTP :3002 · Host: localhost · 40 tools</text>
+        <text x="731" y="278" fill="#94a3b8" font-size="8">token from env GITLAB_PERSONAL_ACCESS_TOKEN</text>
+        <text x="731" y="294" fill="#94a3b8" font-size="8">attached only to profile 'gitlab-agent'</text>
+        <text x="731" y="310" fill="#64748b" font-size="7">write path: REST API via deploy.py (host)</text>
+
+        <!-- ============ REVERSE PROXY ============ -->
+        <rect x="715" y="338" width="392" height="62" rx="8" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="911" y="356" fill="white" font-size="10" font-weight="600" text-anchor="middle">reverse-proxy (nginx) :80  ·  hud :8443 / :8090</text>
+        <text x="911" y="372" fill="#94a3b8" font-size="8" text-anchor="middle">Hermes dashboard / API entrypoint</text>
+        <text x="911" y="386" fill="#94a3b8" font-size="8" text-anchor="middle">hermes-hud — voice/UI front-end, calls Hermes API</text>
+
+        <!-- ============ LXD VMs ============ -->
+        <text x="325" y="456" fill="#94a3b8" font-size="9">LXD 6.10.3 · ubuntu:26.04 VMs</text>
+        <text x="1090" y="456" fill="#94a3b8" font-size="9" text-anchor="end">kubeadm k8s v1.38 · Flannel · CoreDNS</text>
+        <rect x="325" y="468" width="236" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="443" y="490" fill="white" font-size="10" font-weight="600" text-anchor="middle">k8s-cp</text>
+        <text x="443" y="508" fill="#94a3b8" font-size="8" text-anchor="middle">control plane</text>
+        <text x="443" y="524" fill="#94a3b8" font-size="8" text-anchor="middle">10.76.167.186</text>
+
+        <rect x="579" y="468" width="236" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="697" y="490" fill="white" font-size="10" font-weight="600" text-anchor="middle">k8s-w1</text>
+        <text x="697" y="508" fill="#94a3b8" font-size="8" text-anchor="middle">worker</text>
+        <text x="697" y="524" fill="#94a3b8" font-size="8" text-anchor="middle">10.76.167.102</text>
+
+        <rect x="833" y="468" width="238" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="952" y="490" fill="white" font-size="10" font-weight="600" text-anchor="middle">k8s-w2</text>
+        <text x="952" y="508" fill="#94a3b8" font-size="8" text-anchor="middle">worker</text>
+        <text x="952" y="524" fill="#94a3b8" font-size="8" text-anchor="middle">10.76.167.89</text>
+
+        <!-- ============ ARTEX ============ -->
+        <rect x="325" y="572" width="746" height="70" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="698" y="596" fill="white" font-size="10" font-weight="600" text-anchor="middle">~/artex — ARTEX security-testing agent + Postgres (docker compose)</text>
+        <text x="698" y="615" fill="#94a3b8" font-size="8" text-anchor="middle">image mianhuatang11/artex · deployed 2026-12-20 · login via reported URL</text>
+
+        <!-- ============ EXTERNAL BOUNDARY ============ -->
+        <rect x="300" y="705" width="1232" height="212" rx="12" fill="rgba(30, 41, 59, 0.35)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="316" y="726" fill="#94a3b8" font-size="10" font-weight="600">HOSTED SERVICES — reached over HTTPS from the container network</text>
+
+        <!-- GitLab group -->
+        <rect x="320" y="738" width="500" height="164" rx="8" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="570" y="760" fill="white" font-size="10" font-weight="600" text-anchor="middle">GitLab.com — group «utshab-home-agents» (private)</text>
+
+        <rect x="338" y="774" width="464" height="44" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.4"/>
+        <text x="350" y="791" fill="white" font-size="9" font-weight="600">hermes-diary · id 90527133</text>
+        <text x="350" y="806" fill="#94a3b8" font-size="8">8 .md files · diary/2026-12-20.md + state/*</text>
+
+        <rect x="338" y="828" width="464" height="44" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.4"/>
+        <text x="350" y="845" fill="white" font-size="9" font-weight="600">agent-bond-diary · id 90527134</text>
+        <text x="350" y="860" fill="#94a3b8" font-size="8">written by Hermes (Agent-Bond has no GitLab MCP)</text>
+
+        <text x="338" y="890" fill="#64748b" font-size="7">README (index + procedure) · diary/YYYY-MM-DD.md · state/{harness,skills,plugins,mcps,memory,persona,cron}.md</text>
+
+        <!-- Notion -->
+        <rect x="850" y="738" width="210" height="74" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="955" y="762" fill="white" font-size="10" font-weight="600" text-anchor="middle">Notion MCP</text>
+        <text x="955" y="779" fill="#94a3b8" font-size="8" text-anchor="middle">mcp.notion.com</text>
+        <text x="955" y="795" fill="#94a3b8" font-size="8" text-anchor="middle">64 tools · OAuth</text>
+
+        <!-- Composio -->
+        <rect x="1080" y="738" width="210" height="74" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="1185" y="762" fill="white" font-size="10" font-weight="600" text-anchor="middle">Composio MCP</text>
+        <text x="1185" y="779" fill="#94a3b8" font-size="8" text-anchor="middle">LinkedIn · GitHub</text>
+        <text x="1185" y="795" fill="#94a3b8" font-size="8" text-anchor="middle">12 tools · OAuth</text>
+
+        <!-- DeepSeek -->
+        <rect x="1310" y="738" width="210" height="82" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="1415" y="762" fill="white" font-size="10" font-weight="600" text-anchor="middle">DeepSeek API</text>
+        <text x="1415" y="779" fill="#94a3b8" font-size="8" text-anchor="middle">api.deepseek.com/v1</text>
+        <text x="1415" y="795" fill="#94a3b8" font-size="8" text-anchor="middle">deepseek-v4-flash</text>
+
+        <!-- ============ LEGEND ============ -->
+        <text x="320" y="956" fill="white" font-size="10" font-weight="600">Legend</text>
+
+        <rect x="392" y="947" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+        <text x="414" y="956" fill="#94a3b8" font-size="8">Agent runtime</text>
+
+        <rect x="512" y="947" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+        <text x="534" y="956" fill="#94a3b8" font-size="8">Host control (Docker/LXD)</text>
+
+        <rect x="706" y="947" width="16" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+        <text x="728" y="956" fill="#94a3b8" font-size="8">Diary data / GitLab</text>
+
+        <rect x="880" y="947" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+        <text x="902" y="956" fill="#94a3b8" font-size="8">Boundary / proxy</text>
+
+        <rect x="1042" y="947" width="16" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+        <text x="1064" y="956" fill="#94a3b8" font-size="8">External service</text>
+
+        <line x1="1180" y1="952" x2="1206" y2="952" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <text x="1214" y="956" fill="#94a3b8" font-size="8">sudo / privilege flow</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot emerald"></div>
+          <h3>Diary refresh (twice a week)</h3>
+        </div>
+        <ul>
+          <li>• cron <b>agent-diaries-refresh</b> fires Mon + Thu 09:00 (Asia/Singapore)</li>
+          <li>• loads skill <b>agent-diaries</b>, reads last entry + state/ from both repos</li>
+          <li>• collects live state (Hermes locally, Agent-Bond via bond container)</li>
+          <li>• computes delta → writes diary/YYYY-MM-DD.md → refreshes state/*.md + README</li>
+          <li>• re-validates delta, scans secrets, then commits via deploy.py</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>Two gates before every commit</h3>
+        </div>
+        <ul>
+          <li>• <b>scan_secrets.sh</b> must print SECRET SCAN OK — no tokens/keys/passwords, only secret names</li>
+          <li>• <b>validate_files.py</b> + deploy.py hard-fail on any non-.md file</li>
+          <li>• tooling lives in the skill, repos hold notes only</li>
+          <li>• GitLab token never stored in files — read from gitlab-mcp env on the host</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot amber"></div>
+          <h3>Boundaries &amp; access</h3>
+        </div>
+        <ul>
+          <li>• Hermes has no docker/lxc/sudo → host work via Agent-Bond (bond_exec)</li>
+          <li>• gitlab-mcp is wired only to the gitlab-agent profile</li>
+          <li>• Agent-Bond has no MCP → Hermes authors its diary</li>
+          <li>• /opt/data is container-local; transfer to host via HTTP on 172.18.0.3:8899</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Containers on the host</h3>
+        </div>
+        <ul>
+          <li>• <b>hermes</b> · <b>bond</b> — Hermes agent runtimes (nousresearch/hermes-agent)</li>
+          <li>• <b>gitlab-mcp</b> — zereight/gitlab-mcp server, :3002</li>
+          <li>• <b>reverse-proxy</b> — nginx :80, dashboard / API entrypoint</li>
+          <li>• <b>hud</b> — hermes-hud voice/UI front-end, :8443 HTTPS, :8090 HTTP</li>
+          <li>• <b>artex-artex-1</b> + <b>artex-postgres-1</b> — ARTEX security-testing agent, Postgres 16, :8787</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="footer">
+      Home Agent Stack · host agent-bond · generated 2026-12-30
+    </p>
+  </div>
+</body>
+</html>
