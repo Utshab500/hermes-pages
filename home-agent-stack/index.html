@@ -64,11 +64,11 @@
         <div class="pulse-dot"></div>
         <h1>Home Agent Stack</h1>
       </div>
-      <p class="subtitle">agent-bond host · 7 Docker containers · LXD/k8s lab · GitLab diaries · 5 scheduled jobs</p>
+      <p class="subtitle">agent-bond host · 7 Docker containers · GitLab diaries · 5 scheduled jobs</p>
     </div>
 
     <div class="diagram-container">
-      <svg viewBox="0 0 1560 1000">
+      <svg viewBox="0 0 1560 820">
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
             <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
@@ -107,24 +107,24 @@
         <text x="699" y="264" fill="#a78bfa" font-size="7" text-anchor="middle">mcp</text>
 
         <!-- gitlab-mcp -> GitLab -->
-        <path d="M 1107 272 H 1132 V 664 H 570 V 736"
+        <path d="M 1107 272 H 1132 V 459 H 570 V 556"
               fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,4"
               marker-end="url(#arrowhead-violet)"/>
-        <text x="860" y="658" fill="#a78bfa" font-size="8" text-anchor="middle">GitLab REST / MCP · commit &amp; read files</text>
+        <text x="860" y="453" fill="#a78bfa" font-size="8" text-anchor="middle">GitLab REST / MCP · commit &amp; read files</text>
 
         <!-- hermes -> hosted services bus -->
-        <path d="M 325 432 H 312 V 688 H 1310 V 736" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
-        <path d="M 952 688 V 736" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
-        <path d="M 1185 688 V 736" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
-        <text x="700" y="682" fill="#94a3b8" font-size="8" text-anchor="middle">hosted MCP + model API (HTTPS)</text>
+        <path d="M 325 432 H 312 V 505 H 1310 V 556" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <path d="M 952 505 V 556" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <path d="M 1185 505 V 556" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <text x="700" y="500" fill="#94a3b8" font-size="8" text-anchor="middle">hosted MCP + model API (HTTPS)</text>
 
         <!-- bond -> host (sudo) -->
         <path d="M 715 172 H 700 V 462" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrowhead-rose)"/>
         <text x="694" y="452" fill="#fb7185" font-size="7" text-anchor="end">sudo</text>
 
         <!-- you <- GitLab diaries -->
-        <path d="M 140 182 V 800 H 316" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
-        <text x="152" y="812" fill="#94a3b8" font-size="8">read diaries</text>
+        <path d="M 140 182 V 620 H 316" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead-slate)"/>
+        <text x="152" y="632" fill="#94a3b8" font-size="8">read diaries</text>
 
         <!-- ============ USER ============ -->
         <rect x="30" y="80" width="222" height="104" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
@@ -134,8 +134,8 @@
         <text x="141" y="168" fill="#64748b" font-size="7" text-anchor="middle">reads the diaries directly</text>
 
         <!-- ============ HOST BOUNDARY ============ -->
-        <rect x="300" y="45" width="830" height="632" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
-        <text x="316" y="66" fill="#fbbf24" font-size="10" font-weight="600">HOST MACHINE · user agent-bond · Docker + LXD · sudo NOPASSWD</text>
+        <rect x="300" y="45" width="830" height="425" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="316" y="66" fill="#fbbf24" font-size="10" font-weight="600">HOST MACHINE · user agent-bond · Docker Compose · sudo NOPASSWD</text>
 
         <!-- ============ HERMES CONTAINER ============ -->
         <rect x="325" y="85" width="360" height="360" rx="8" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
@@ -179,7 +179,7 @@
         <text x="731" y="139" fill="#94a3b8" font-size="8">44 skills · 5 plugins · no MCP · cron 02:00</text>
         <text x="731" y="154" fill="#22d3ee" font-size="8">executes host commands: docker · lxc · sudo</text>
         <text x="731" y="169" fill="#64748b" font-size="7">host-execution-guardrail plugin active</text>
-        <text x="731" y="195" fill="#64748b" font-size="7">host work for Hermes: package installs, k8s/LXD, containers</text>
+        <text x="731" y="195" fill="#64748b" font-size="7">host work for Hermes: package installs, containers, host services</text>
 
         <!-- ============ GITLAB MCP CONTAINER ============ -->
         <rect x="715" y="222" width="392" height="100" rx="8" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
@@ -195,85 +195,62 @@
         <text x="911" y="372" fill="#94a3b8" font-size="8" text-anchor="middle">Hermes dashboard / API entrypoint</text>
         <text x="911" y="386" fill="#94a3b8" font-size="8" text-anchor="middle">hermes-hud — voice/UI front-end, calls Hermes API</text>
 
-        <!-- ============ LXD VMs ============ -->
-        <text x="325" y="456" fill="#94a3b8" font-size="9">LXD 6.10.3 · ubuntu:26.04 VMs</text>
-        <text x="1090" y="456" fill="#94a3b8" font-size="9" text-anchor="end">kubeadm k8s v1.38 · Flannel · CoreDNS</text>
-        <rect x="325" y="468" width="236" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="443" y="490" fill="white" font-size="10" font-weight="600" text-anchor="middle">k8s-cp</text>
-        <text x="443" y="508" fill="#94a3b8" font-size="8" text-anchor="middle">control plane</text>
-        <text x="443" y="524" fill="#94a3b8" font-size="8" text-anchor="middle">10.76.167.186</text>
-
-        <rect x="579" y="468" width="236" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="697" y="490" fill="white" font-size="10" font-weight="600" text-anchor="middle">k8s-w1</text>
-        <text x="697" y="508" fill="#94a3b8" font-size="8" text-anchor="middle">worker</text>
-        <text x="697" y="524" fill="#94a3b8" font-size="8" text-anchor="middle">10.76.167.102</text>
-
-        <rect x="833" y="468" width="238" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="952" y="490" fill="white" font-size="10" font-weight="600" text-anchor="middle">k8s-w2</text>
-        <text x="952" y="508" fill="#94a3b8" font-size="8" text-anchor="middle">worker</text>
-        <text x="952" y="524" fill="#94a3b8" font-size="8" text-anchor="middle">10.76.167.89</text>
-
-        <!-- ============ ARTEX ============ -->
-        <rect x="325" y="572" width="746" height="70" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="698" y="596" fill="white" font-size="10" font-weight="600" text-anchor="middle">~/artex — ARTEX security-testing agent + Postgres (docker compose)</text>
-        <text x="698" y="615" fill="#94a3b8" font-size="8" text-anchor="middle">image mianhuatang11/artex · deployed 2026-12-20 · login via reported URL</text>
-
         <!-- ============ EXTERNAL BOUNDARY ============ -->
-        <rect x="300" y="705" width="1232" height="212" rx="12" fill="rgba(30, 41, 59, 0.35)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8,4"/>
-        <text x="316" y="726" fill="#94a3b8" font-size="10" font-weight="600">HOSTED SERVICES — reached over HTTPS from the container network</text>
+        <rect x="300" y="525" width="1232" height="212" rx="12" fill="rgba(30, 41, 59, 0.35)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="316" y="546" fill="#94a3b8" font-size="10" font-weight="600">HOSTED SERVICES — reached over HTTPS from the container network</text>
 
         <!-- GitLab group -->
-        <rect x="320" y="738" width="500" height="164" rx="8" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-        <text x="570" y="760" fill="white" font-size="10" font-weight="600" text-anchor="middle">GitLab.com — group «utshab-home-agents» (private)</text>
+        <rect x="320" y="558" width="500" height="164" rx="8" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="570" y="580" fill="white" font-size="10" font-weight="600" text-anchor="middle">GitLab.com — group «utshab-home-agents» (private)</text>
 
-        <rect x="338" y="774" width="464" height="44" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.4"/>
-        <text x="350" y="791" fill="white" font-size="9" font-weight="600">hermes-diary · id 90527133</text>
-        <text x="350" y="806" fill="#94a3b8" font-size="8">8 .md files · diary/2026-12-20.md + state/*</text>
+        <rect x="338" y="594" width="464" height="44" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.4"/>
+        <text x="350" y="611" fill="white" font-size="9" font-weight="600">hermes-diary · id 90527133</text>
+        <text x="350" y="626" fill="#94a3b8" font-size="8">8 .md files · diary/2026-12-20.md + state/*</text>
 
-        <rect x="338" y="828" width="464" height="44" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.4"/>
-        <text x="350" y="845" fill="white" font-size="9" font-weight="600">agent-bond-diary · id 90527134</text>
-        <text x="350" y="860" fill="#94a3b8" font-size="8">written by Hermes (Agent-Bond has no GitLab MCP)</text>
+        <rect x="338" y="648" width="464" height="44" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.4"/>
+        <text x="350" y="665" fill="white" font-size="9" font-weight="600">agent-bond-diary · id 90527134</text>
+        <text x="350" y="680" fill="#94a3b8" font-size="8">written by Hermes (Agent-Bond has no GitLab MCP)</text>
 
-        <text x="338" y="890" fill="#64748b" font-size="7">README (index + procedure) · diary/YYYY-MM-DD.md · state/{harness,skills,plugins,mcps,memory,persona,cron}.md</text>
+        <text x="338" y="710" fill="#64748b" font-size="7">README (index + procedure) · diary/YYYY-MM-DD.md · state/{harness,skills,plugins,mcps,memory,persona,cron}.md</text>
 
         <!-- Notion -->
-        <rect x="850" y="738" width="210" height="74" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-        <text x="955" y="762" fill="white" font-size="10" font-weight="600" text-anchor="middle">Notion MCP</text>
-        <text x="955" y="779" fill="#94a3b8" font-size="8" text-anchor="middle">mcp.notion.com</text>
-        <text x="955" y="795" fill="#94a3b8" font-size="8" text-anchor="middle">64 tools · OAuth</text>
+        <rect x="850" y="558" width="210" height="74" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="955" y="582" fill="white" font-size="10" font-weight="600" text-anchor="middle">Notion MCP</text>
+        <text x="955" y="599" fill="#94a3b8" font-size="8" text-anchor="middle">mcp.notion.com</text>
+        <text x="955" y="615" fill="#94a3b8" font-size="8" text-anchor="middle">64 tools · OAuth</text>
 
         <!-- Composio -->
-        <rect x="1080" y="738" width="210" height="74" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-        <text x="1185" y="762" fill="white" font-size="10" font-weight="600" text-anchor="middle">Composio MCP</text>
-        <text x="1185" y="779" fill="#94a3b8" font-size="8" text-anchor="middle">LinkedIn · GitHub</text>
-        <text x="1185" y="795" fill="#94a3b8" font-size="8" text-anchor="middle">12 tools · OAuth</text>
+        <rect x="1080" y="558" width="210" height="74" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="1185" y="582" fill="white" font-size="10" font-weight="600" text-anchor="middle">Composio MCP</text>
+        <text x="1185" y="599" fill="#94a3b8" font-size="8" text-anchor="middle">LinkedIn · GitHub</text>
+        <text x="1185" y="615" fill="#94a3b8" font-size="8" text-anchor="middle">12 tools · OAuth</text>
 
         <!-- DeepSeek -->
-        <rect x="1310" y="738" width="210" height="82" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-        <text x="1415" y="762" fill="white" font-size="10" font-weight="600" text-anchor="middle">DeepSeek API</text>
-        <text x="1415" y="779" fill="#94a3b8" font-size="8" text-anchor="middle">api.deepseek.com/v1</text>
-        <text x="1415" y="795" fill="#94a3b8" font-size="8" text-anchor="middle">deepseek-v4-flash</text>
+        <rect x="1310" y="558" width="210" height="82" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="1415" y="582" fill="white" font-size="10" font-weight="600" text-anchor="middle">DeepSeek API</text>
+        <text x="1415" y="599" fill="#94a3b8" font-size="8" text-anchor="middle">api.deepseek.com/v1</text>
+        <text x="1415" y="615" fill="#94a3b8" font-size="8" text-anchor="middle">deepseek-v4-flash</text>
 
         <!-- ============ LEGEND ============ -->
-        <text x="320" y="956" fill="white" font-size="10" font-weight="600">Legend</text>
+        <text x="320" y="776" fill="white" font-size="10" font-weight="600">Legend</text>
 
-        <rect x="392" y="947" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-        <text x="414" y="956" fill="#94a3b8" font-size="8">Agent runtime</text>
+        <rect x="392" y="767" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+        <text x="414" y="776" fill="#94a3b8" font-size="8">Agent runtime</text>
 
-        <rect x="512" y="947" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-        <text x="534" y="956" fill="#94a3b8" font-size="8">Host control (Docker/LXD)</text>
+        <rect x="512" y="767" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+        <text x="534" y="776" fill="#94a3b8" font-size="8">Host control (Docker)</text>
 
-        <rect x="706" y="947" width="16" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-        <text x="728" y="956" fill="#94a3b8" font-size="8">Diary data / GitLab</text>
+        <rect x="706" y="767" width="16" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+        <text x="728" y="776" fill="#94a3b8" font-size="8">Diary data / GitLab</text>
 
-        <rect x="880" y="947" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-        <text x="902" y="956" fill="#94a3b8" font-size="8">Boundary / proxy</text>
+        <rect x="880" y="767" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+        <text x="902" y="776" fill="#94a3b8" font-size="8">Boundary / proxy</text>
 
-        <rect x="1042" y="947" width="16" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
-        <text x="1064" y="956" fill="#94a3b8" font-size="8">External service</text>
+        <rect x="1042" y="767" width="16" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+        <text x="1064" y="776" fill="#94a3b8" font-size="8">External service</text>
 
-        <line x1="1180" y1="952" x2="1206" y2="952" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <text x="1214" y="956" fill="#94a3b8" font-size="8">sudo / privilege flow</text>
+        <line x1="1180" y1="772" x2="1206" y2="772" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <text x="1214" y="776" fill="#94a3b8" font-size="8">sudo / privilege flow</text>
       </svg>
     </div>
 
@@ -311,7 +288,7 @@
           <h3>Boundaries &amp; access</h3>
         </div>
         <ul>
-          <li>• Hermes has no docker/lxc/sudo → host work via Agent-Bond (bond_exec)</li>
+          <li>• Hermes has no docker/sudo → host work via Agent-Bond (bond_exec)</li>
           <li>• gitlab-mcp is wired only to the gitlab-agent profile</li>
           <li>• Agent-Bond has no MCP → Hermes authors its diary</li>
           <li>• /opt/data is container-local; transfer to host via HTTP on 172.18.0.3:8899</li>
@@ -327,8 +304,7 @@
           <li>• <b>gitlab-mcp</b> — zereight/gitlab-mcp server, :3002</li>
           <li>• <b>reverse-proxy</b> — nginx :80, dashboard / API entrypoint</li>
           <li>• <b>hud</b> — hermes-hud voice/UI front-end, :8443 HTTPS, :8090 HTTP</li>
-          <li>• <b>artex-artex-1</b> + <b>artex-postgres-1</b> — ARTEX security-testing agent, Postgres 16, :8787</li>
-        </ul>
+                  </ul>
       </div>
 
     </div>
